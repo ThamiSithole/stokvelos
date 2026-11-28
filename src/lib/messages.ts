@@ -54,6 +54,11 @@ export const MESSAGES = {
   // S12 destructive action (Stitch decision 7)
   deleteGroupButton: "Delete stokvel",
   cancelButton: "Cancel",
+
+  // Payouts (BR5, OP18, OP19, S9)
+  noPayouts: "No payouts scheduled yet.",
+  payoutScheduled: "Payout scheduled.",
+  payoutMarkedPaid: "Payout marked paid.",
 } as const;
 
 export type MessageKey = keyof typeof MESSAGES;
