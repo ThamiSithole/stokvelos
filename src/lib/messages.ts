@@ -59,6 +59,12 @@ export const MESSAGES = {
   noPayouts: "No payouts scheduled yet.",
   payoutScheduled: "Payout scheduled.",
   payoutMarkedPaid: "Payout marked paid.",
+
+  // Audit & disputes (BR3, BR8, BR9, BR10, OP20–OP22, S11)
+  noAuditEvents: "No activity recorded yet.",
+  noDisputes: "No disputes raised yet.",
+  disputeRaised: "Dispute raised.",
+  disputeResolved: "Dispute resolved.",
 } as const;
 
 export type MessageKey = keyof typeof MESSAGES;
