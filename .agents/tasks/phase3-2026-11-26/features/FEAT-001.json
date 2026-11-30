@@ -1,0 +1,24 @@
+{
+  "id": "FEAT-001",
+  "type": "test",
+  "description": "Write three failing component tests (Red step) for S7 StokvelHome, S8 ContributionsLedger, and M1 RecordContribution — before the components exist. These are T-S7-1, T-S8-1, T-M1-1 as listed in IMPLEMENTATION_PLAN.md Phase 3 Step 1.",
+  "status": "completed",
+  "steps": [
+    "Create `src/lib/__tests__/StokvelHome.test.tsx` with test suite 'T-S7-1 StokvelHome (S7)'. Import `StokvelHome` from `@/components/screens/StokvelHome`. Test cases: (1) normal — renders stokvel name prop, 'Back to My Stokvels' breadcrumb link to /stokvels, stat section labels ('Managed Vault Balance', 'Scheduled Payout', 'Progress', 'Reserve'), 'Stokvel Operations Hub' heading, 5 operation cards with their CTA links (/stokvels/[id]/ledger, /stokvels/[id]/payouts, /stokvels/[id]/members, /stokvels/[id]/audit), 'Recent Verified Activity' heading. (2) loading — `<Spinner size='lg' />` present (role='status', aria-label='Loading'). (3) error — Banner with role='alert' containing 'Couldn't load. Try again.' and no stat cards. Mock no API calls — props are passed in by the server page.",
+    "Create `src/lib/__tests__/Ledger.test.tsx` with test suite 'T-S8-1 ContributionsLedger (S8)'. Import `ContributionsLedger` from `@/components/screens/ContributionsLedger`. Use fake ContributionRecord data matching LedgerData shape from `src/lib/api/contributions.ts`. Test cases: (1) normal with rows — renders 'Contributions Ledger' heading, '● Reconciled Ledger' badge text, member name in table, amount formatted 'R250.00', totals row 'Period Ledger Totals', Record Contribution button visible when isOrganizer=true, Record Contribution button absent when isOrganizer=false. (2) empty — renders EmptyState with text 'No contributions yet. Record the first one.' (3) loading — Spinner present. (4) error — Banner role='alert' with 'Couldn't load. Try again.' (5) success — Banner role='status' with 'Contribution recorded.'",
+    "Create `src/lib/__tests__/RecordContribution.test.tsx` with test suite 'T-M1-1 RecordContribution modal (M1)'. Import `RecordContribution` from `@/components/modals/RecordContribution`. Test cases: (1) closed — renders nothing (open=false). (2) normal open — role='dialog', aria-modal='true', title 'Record Contribution', subtitle containing 'Organizer Only', Member label+select, Amount label+input (pre-filled with defaultAmount), Period label+select (defaults to currentPeriod), Note label+textarea, Cancel button, 'Record Contribution' submit button. (3) loading — submit button aria-busy=true or disabled, Spinner in button. (4) error amount — inline error text 'Amount must be between R0.01 and R1,000,000.' (5) error duplicate — Banner role='alert' matching MESSAGES.duplicateContribution. (6) error offline — Banner role='alert' containing 'No connection.' (7) close — clicking ✕ button calls onClose; clicking Cancel calls onClose.",
+    "Run `mise exec node@26.13.1 -- npm run test 2>&1 | grep -E 'T-S7-1|T-S8-1|T-M1-1'` and confirm these suites FAIL with 'Cannot find module' or similar — the components do not exist yet. Record this RED output in the FEAT findings."
+  ],
+  "acceptance_criteria": [
+    "File `src/lib/__tests__/StokvelHome.test.tsx` exists and contains test IDs matching 'T-S7-1'.",
+    "File `src/lib/__tests__/Ledger.test.tsx` exists and contains test IDs matching 'T-S8-1'.",
+    "File `src/lib/__tests__/RecordContribution.test.tsx` exists and contains test IDs matching 'T-M1-1'.",
+    "Running `mise exec node@26.13.1 -- npm run test` shows the three new suites FAILING (Red) with import-not-found or component-not-found errors, while all pre-existing tests continue to pass.",
+    "No existing tests are modified or deleted."
+  ],
+  "verification": [
+    "mise exec node@26.13.1 -- npm run test 2>&1 | tail -30 — shows pre-existing tests PASS and new T-S7-1/T-S8-1/T-M1-1 suites FAIL."
+  ],
+  "blocked_reason": null,
+  "findings": "RED output confirmed (vitest run, 2026-11-26):\n\nT-S7-1 StokvelHome.test.tsx — FAIL: Error: Failed to resolve import \"@/components/screens/StokvelHome\" from \"src/lib/__tests__/StokvelHome.test.tsx\". Does the file exist? (vite:import-analysis). Test Files: 1 failed, Tests: 0.\n\nT-S8-1 Ledger.test.tsx — FAIL: Error: Failed to resolve import \"@/components/screens/ContributionsLedger\" from \"src/lib/__tests__/Ledger.test.tsx\". Does the file exist? (vite:import-analysis). Test Files: 1 failed, Tests: 0.\n\nT-M1-1 RecordContribution.test.tsx — FAIL: Error: Failed to resolve import \"@/components/modals/RecordContribution\" from \"src/lib/__tests__/RecordContribution.test.tsx\". Does the file exist? (vite:import-analysis). Test Files: 1 failed, Tests: 0.\n\nPre-existing tests: Members.test.tsx (5/5 passed), MyStokvels.test.tsx (5/5 passed). All existing tests unmodified and passing.\n\nCommit: bbebba6 on branch feat/phase-3-frontend."
+}
