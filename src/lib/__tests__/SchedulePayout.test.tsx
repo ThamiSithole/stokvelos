@@ -1,7 +1,5 @@
-import { describe, it, expect } from "vitest";
-import { vi } from "vitest";
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { describe, it, expect, vi } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { SchedulePayout } from "@/components/modals/SchedulePayout";
 
 const baseProps = {
@@ -31,10 +29,10 @@ describe("T-M2-1 SchedulePayout (M2)", () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it("calls onClose when close button is clicked", async () => {
+  it("calls onClose when close button is clicked", () => {
     const onClose = vi.fn();
     render(<SchedulePayout {...baseProps} onClose={onClose} />);
-    await userEvent.click(screen.getByRole("button", { name: /Close/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Close/i }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
