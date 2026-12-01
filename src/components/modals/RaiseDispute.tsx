@@ -56,8 +56,8 @@ export function RaiseDispute({
         {/* Header */}
         <div className="flex items-start justify-between border-b border-border px-5 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100">
-              <AlertTriangle size={20} className="text-amber-600" aria-hidden="true" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-warning/10">
+              <AlertTriangle size={20} className="text-warning" aria-hidden="true" />
             </div>
             <div>
               <h2
@@ -138,7 +138,7 @@ export function RaiseDispute({
               loading={submitting}
               disabled={submitting}
             >
-              Submit Dispute
+              Submit
             </Button>
           </div>
         </form>

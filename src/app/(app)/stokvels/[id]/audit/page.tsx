@@ -34,15 +34,35 @@ export default async function AuditPage({
     ? membersResult.data.some((m) => m.userId === user.id)
     : false;
 
+  // Build a UUID → display name map so disputes show names, not raw UUIDs.
+  const memberNameById: Record<string, string> = membersResult.ok
+    ? Object.fromEntries(membersResult.data.map((m) => [m.userId, m.fullName]))
+    : {};
+
+  const resolvedDisputes = (disputesResult.ok ? disputesResult.data : []).map(
+    (d) => ({
+      ...d,
+      raisedBy: memberNameById[d.raisedBy] ?? d.raisedBy,
+      resolvedBy:
+        d.resolvedBy != null
+          ? (memberNameById[d.resolvedBy] ?? d.resolvedBy)
+          : null,
+    }),
+  );
+
   return (
     <AuditLog
       stokvelId={id}
       stokvelName={stokvelResult.data.name}
       entries={auditResult.ok ? auditResult.data : []}
-      disputes={disputesResult.ok ? disputesResult.data : []}
+      disputes={resolvedDisputes}
       isOrganizer={isOrganizer}
       isMember={isMember}
-      error={auditResult.ok ? undefined : MESSAGES.couldNotLoad}
+      error={
+        !auditResult.ok || !disputesResult.ok
+          ? MESSAGES.couldNotLoad
+          : undefined
+      }
     />
   );
 }

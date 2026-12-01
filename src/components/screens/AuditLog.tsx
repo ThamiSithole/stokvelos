@@ -37,9 +37,9 @@ function formatTimestamp(iso: string) {
 
 function actionColor(action: string) {
   const lower = action.toLowerCase();
-  if (lower.includes("contribution")) return "bg-green-100 text-green-800";
-  if (lower.includes("payout")) return "bg-amber-100 text-amber-800";
-  return "bg-blue-100 text-blue-800";
+  if (lower.includes("contribution")) return "bg-success/10 text-success";
+  if (lower.includes("payout")) return "bg-warning/10 text-warning";
+  return "bg-primary/10 text-primary";
 }
 
 type TabKey = "all" | "contributions" | "payouts" | "governance";
@@ -168,7 +168,9 @@ export function AuditLog({
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className="flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-sm font-semibold text-text shadow-sm hover:bg-surface/80 transition-colors"
+            disabled
+            title="Export coming in Phase 6"
+            className="flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-sm font-semibold text-text shadow-sm opacity-50 cursor-not-allowed"
           >
             <Download size={14} aria-hidden="true" />
             Export Ledger
@@ -342,8 +344,8 @@ export function AuditLog({
                         <span
                           className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${
                             dispute.status === "open"
-                              ? "bg-amber-100 text-amber-800"
-                              : "bg-green-100 text-green-800"
+                              ? "bg-warning/10 text-warning"
+                              : "bg-success/10 text-success"
                           }`}
                         >
                           {dispute.status === "open" ? "Open" : "Resolved"}
