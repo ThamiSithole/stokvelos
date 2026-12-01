@@ -1,0 +1,7 @@
+{
+  "task_id": "task-phase3-contributions",
+  "task_description": "Phase 3 (M3, F3 — Contributions): implement S7 Stokvel Home, S8 Contributions Ledger, M1 Record Contribution modal with TDD, exact visual fidelity to design PNGs, navigation wiring S4→S7→S8, and M1 organizer-only from S8.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}
