@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Search, Download, ArrowLeft, Bell } from "lucide-react";
+import { Search, ArrowLeft, Bell } from "lucide-react";
 import { Banner } from "@/components/Banner";
 import { EmptyState } from "@/components/EmptyState";
 import { Spinner } from "@/components/Spinner";
@@ -13,7 +13,9 @@ import {
   type RecordContributionInput,
 } from "@/lib/api/contributions";
 import { createClient } from "@/lib/supabase/client";
+import type { LedgerExportData } from "@/lib/api/export";
 import { RecordContribution } from "@/components/modals/RecordContribution";
+import { ExportButton } from "@/components/ExportButton";
 
 const PAGE_SIZE = 7;
 
@@ -28,6 +30,8 @@ export function ContributionsLedger({
   loading = false,
   error,
   successBanner: successBannerProp,
+  exportData,
+  exportError,
   onRecorded,
 }: {
   stokvelId: string;
@@ -39,6 +43,8 @@ export function ContributionsLedger({
   loading?: boolean;
   error?: string;
   successBanner?: string;
+  exportData?: LedgerExportData;
+  exportError?: string;
   onRecorded?: () => void;
 }) {
   const { rows, periods, members, totals } = ledger;
@@ -147,13 +153,9 @@ export function ContributionsLedger({
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            className="flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-sm font-semibold text-text shadow-sm hover:bg-surface/80 transition-colors"
-          >
-            <Download size={14} aria-hidden="true" />
-            Export CSV
-          </button>
+          {exportData && (
+            <ExportButton exportData={exportData} isOrganizer={isOrganizer} />
+          )}
           {isOrganizer && (
             <button
               type="button"
@@ -169,6 +171,7 @@ export function ContributionsLedger({
       <main className="flex-1 space-y-5 p-6">
         {/* Banners */}
         {error && <Banner variant="error">{error}</Banner>}
+        {exportError && <Banner variant="error">{exportError}</Banner>}
         {bannerSuccess && <Banner variant="success">{bannerSuccess}</Banner>}
 
         {/* Page heading */}
