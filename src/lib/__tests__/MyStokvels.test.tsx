@@ -45,4 +45,10 @@ describe("T-S4-1 My Stokvels (S4)", () => {
     render(<MyStokvels stokvels={[]} loading />);
     expect(screen.getByRole("status", { name: "Loading" })).toBeInTheDocument();
   });
+
+  it("does not render a hardcoded user avatar or notifications bell in its header", () => {
+    render(<MyStokvels stokvels={[]} />);
+    expect(screen.queryByText("ND")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Notifications" })).toBeNull();
+  });
 });

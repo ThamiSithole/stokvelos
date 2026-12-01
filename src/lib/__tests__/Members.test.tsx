@@ -38,6 +38,12 @@ describe("T-S10-1 Members (S10)", () => {
     expect(screen.getByRole("button", { name: "Invite" })).toBeInTheDocument();
   });
 
+  it("does not render a hardcoded user avatar or notifications bell in its header", () => {
+    render(<Members members={[]} {...base} />);
+    expect(screen.queryByText("ND")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Notifications" })).toBeNull();
+  });
+
   it("hides organizer actions for a plain member", () => {
     render(<Members members={[nomsa, sipho]} canOrganize={false} {...base} />);
     expect(screen.queryByRole("button", { name: "Invite" })).not.toBeInTheDocument();
