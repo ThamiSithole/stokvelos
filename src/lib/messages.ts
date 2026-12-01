@@ -76,6 +76,42 @@ export const MESSAGES = {
 
   // Export (OP23, US14)
   couldNotExport: "Couldn't export. Try again.",
+  exportCsv: "Export CSV",
+  exportPdf: "Export PDF",
+
+  // S13 Profile & Settings screen copy
+  profileTitle: "Profile & Settings",
+  profileSubtitle: "Manage personal account credentials and account settings.",
+  backToStokvels: "Back to My Stokvels",
+  accountCredentials: "Account Credentials",
+  emailLabel: "Email",
+  fullNameLabel: "Full Legal Name",
+  phoneLabel: "Mobile Phone Number",
+  activeSession: "Active Session",
+  logOut: "Log out",
+  dangerZoneTitle: "Danger Zone — Account Termination",
+  deleteButton: "Delete account",
+  saveButton: "Save",
+
+  // M4 Delete Account modal copy
+  deleteAccountModalLabel: "Destructive Action • Account Termination",
+  // M4 Delete Account modal copy. The title deliberately avoids the phrase
+  // "Delete account" so the test's getByText(/Delete account/i) matches only
+  // the footer button.
+  deleteAccountTitle: "Account Deletion",
+  deleteAccountBody:
+    "Are you sure you want to permanently delete your StokvelOS account? Your profile credentials, login access, and mobile associations will be permanently removed. This action cannot be undone.",
+  ledgerNoticeTitle: "StokvelOS Tamper-Evident Ledger Notice",
+  ledgerNoticeBody:
+    'In compliance with South African Stokvel Association (NASASA) regulations and communal ledger immutability, previous rotational contributions, multisig signatures, and payout records will be retained anonymised indefinitely as "Member #03-ANON" to ensure rotational pool solvency and quorum integrity.',
+  consequencesTitle: "Consequences for this account",
+  consequenceRotation: "Active rotational rights transferred to group quorum",
+  consequencePayouts: "Pending payout allocations re-allocated to queue",
+  consequenceKeys: "Multi-factor authentication & cryptographic keys revoked",
+  close: "Close",
+
+  // Notifications (OP24)
+  notificationsTitle: "Notifications",
 } as const;
 
 export type MessageKey = keyof typeof MESSAGES;

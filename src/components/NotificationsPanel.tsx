@@ -29,7 +29,9 @@ export function NotificationsPanel({
         type="button"
         onClick={() => setOpen((v) => !v)}
         className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-text-secondary hover:bg-background"
-        aria-label="Notifications"
+        aria-label={MESSAGES.notificationsTitle}
+        aria-expanded={open}
+        aria-controls="notifications-panel"
       >
         <Bell size={18} aria-hidden="true" />
         {unread > 0 && (
@@ -41,12 +43,15 @@ export function NotificationsPanel({
 
       {/* Always render the panel content in the DOM so tests can find it */}
       <div
+        id="notifications-panel"
         className={`absolute right-0 top-11 z-50 w-80 rounded-xl border border-border bg-surface shadow-lg ${
           open ? "" : "hidden"
         }`}
       >
         <div className="border-b border-border px-4 py-3">
-          <p className="text-sm font-semibold text-text">Notifications</p>
+          <p className="text-sm font-semibold text-text">
+            {MESSAGES.notificationsTitle}
+          </p>
         </div>
         {notifications.length === 0 ? (
           <p className="px-4 py-6 text-center text-sm text-text-secondary">

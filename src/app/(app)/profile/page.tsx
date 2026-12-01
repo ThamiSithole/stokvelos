@@ -15,15 +15,14 @@ export default async function ProfilePage() {
     .eq("id", user.id)
     .maybeSingle();
 
+  // No handlers are injected: the screen performs the real OP5/OP6 calls
+  // through the browser Supabase client itself.
   return (
     <ProfileSettings
       userId={user.id}
       fullName={profile?.full_name ?? ""}
       phone={profile?.phone ?? ""}
       email={user.email ?? ""}
-      onSave={async () => {}}
-      onLogOut={() => {}}
-      onDeleteAccount={() => {}}
     />
   );
 }

@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getStokvel, listMembers } from "@/lib/api/stokvels";
 import { getLedger } from "@/lib/api/contributions";
+import { getLedgerExport, type LedgerExportData } from "@/lib/api/export";
 import { ContributionsLedger } from "@/components/screens/ContributionsLedger";
 import { MESSAGES } from "@/lib/messages";
 
@@ -47,6 +48,15 @@ export default async function LedgerPage({
     currentPeriod = `${now.getFullYear()}-W${String(week).padStart(2, "0")}`;
   }
 
+  // OP23 — the organizer's export snapshot; members never get export data.
+  let exportData: LedgerExportData | undefined;
+  let exportError: string | undefined;
+  if (isOrganizer) {
+    const exportResult = await getLedgerExport(supabase, id);
+    if (exportResult.ok) exportData = exportResult.data;
+    else exportError = MESSAGES.couldNotExport;
+  }
+
   const emptyLedger = {
     rows: [],
     totals: { total: 0 },
@@ -75,6 +85,8 @@ export default async function LedgerPage({
       totalCycles={totalCycles}
       ledger={ledgerForPage}
       isOrganizer={isOrganizer}
+      exportData={exportData}
+      exportError={exportError}
       error={ledgerResult.ok ? undefined : MESSAGES.couldNotLoad}
     />
   );
