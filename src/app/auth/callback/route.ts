@@ -4,7 +4,9 @@ import { createServerClient, type CookieOptions } from "@supabase/ssr";
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/stokvels";
+  const requestedNext = searchParams.get("next") ?? "/stokvels";
+  const next =
+    requestedNext.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/stokvels";
 
   if (code) {
     const response = NextResponse.redirect(`${origin}${next}`);
@@ -24,7 +26,12 @@ export async function GET(request: NextRequest) {
         },
       },
     );
-    await supabase.auth.exchangeCodeForSession(code);
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    if (error) {
+      // Surface the failure instead of silently bouncing to /stokvels and back
+      // to the log-in page with no explanation.
+      return NextResponse.redirect(`${origin}/log-in?auth=failed`);
+    }
     return response;
   }
 
