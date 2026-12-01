@@ -65,6 +65,17 @@ export const MESSAGES = {
   noDisputes: "No disputes raised yet.",
   disputeRaised: "Dispute raised.",
   disputeResolved: "Dispute resolved.",
+
+  // Profile & account (OP5, OP6, S13, M4)
+  profileSaved: "Saved.",
+  accountDeleted: "Account deleted.",
+  confirmDeleteAccount: "Delete your account? This cannot be undone.",
+
+  // Notifications (OP24, PRD §4.5)
+  noNotifications: "No notifications yet.",
+
+  // Export (OP23, US14)
+  couldNotExport: "Couldn't export. Try again.",
 } as const;
 
 export type MessageKey = keyof typeof MESSAGES;
