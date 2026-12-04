@@ -28,9 +28,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       />
       {/* pb-14 md:pb-0 reserves space for the fixed bottom nav on mobile */}
       <div className="flex flex-1 flex-col min-w-0 pb-14 md:pb-0">
-        <header className="sticky top-0 z-40 flex items-center justify-end gap-3 border-b border-border bg-surface px-6 py-3">
-          <TopBar userInitials={initials} userName={parts[0] ?? fullName} />
-        </header>
+        {/* Shared top bar: mounts the notifications bell exactly once per page */}
+        <TopBar
+          userName={parts[0] ?? fullName}
+          userInitials={initials}
+        />
         {children}
       </div>
     </div>

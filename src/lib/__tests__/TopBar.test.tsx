@@ -1,30 +1,30 @@
-import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import "@testing-library/jest-dom/vitest";
+import { describe, it, expect, vi } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
+
+vi.mock("@/lib/api/notifications", () => ({
+  getNotifications: vi.fn(async () => ({ ok: true, data: [] })),
+}));
+vi.mock("@/lib/supabase/client", () => ({
+  createClient: vi.fn(() => ({})),
+}));
+
 import { TopBar } from "@/components/TopBar";
+import { MESSAGES } from "@/lib/messages";
 
-describe("TopBar", () => {
-  it("renders the passed user initials in the avatar", () => {
-    render(<TopBar userInitials="TS" />);
-    expect(screen.getByText("TS")).toBeInTheDocument();
+describe("T-TOPBAR-1 shared TopBar", () => {
+  it("renders the functional notifications bell (opens the panel), not an inert icon", () => {
+    render(<TopBar userInitials="NK" userName="Nomsa Khumalo" />);
+    const bell = screen.getByRole("button", { name: MESSAGES.notificationsTitle });
+    expect(bell).toHaveAttribute("aria-controls", "notifications-panel");
+    expect(bell.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(bell);
+    expect(bell.getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getByText(MESSAGES.notificationsTitle)).toBeInTheDocument();
   });
 
-  it("renders the user name when provided", () => {
-    render(<TopBar userInitials="TS" userName="Thandi Sithole" />);
-    expect(screen.getByText("Thandi Sithole")).toBeInTheDocument();
-  });
-
-  it("renders the bell button with an accessible Notifications label", () => {
-    render(<TopBar userInitials="TS" />);
-    expect(screen.getByRole("button", { name: "Notifications" })).toBeInTheDocument();
-  });
-
-  it("shows the badge count when notificationCount is passed", () => {
-    render(<TopBar userInitials="TS" notificationCount={3} />);
-    expect(screen.getByText("3")).toBeInTheDocument();
-  });
-
-  it("hides the badge when notificationCount is not passed", () => {
-    render(<TopBar userInitials="TS" userName="Thandi Sithole" />);
-    expect(screen.queryByText("3")).toBeNull();
+  it("shows the signed-in user's initials", () => {
+    render(<TopBar userInitials="NK" userName="Nomsa Khumalo" />);
+    expect(screen.getByText("NK")).toBeInTheDocument();
   });
 });

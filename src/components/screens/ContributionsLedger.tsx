@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Search, ArrowLeft, Bell } from "lucide-react";
+import { Search, ArrowLeft } from "lucide-react";
 import { Banner } from "@/components/Banner";
 import { EmptyState } from "@/components/EmptyState";
 import { Spinner } from "@/components/Spinner";
@@ -496,11 +496,6 @@ export function ContributionsLedger({
           </>
         )}
       </main>
-
-      {/* Bell icon (design element) */}
-      <div className="sr-only">
-        <Bell size={20} />
-      </div>
 
       {/* Record Contribution modal */}
       <RecordContribution
