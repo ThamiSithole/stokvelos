@@ -1128,6 +1128,7 @@ The same ID may be used at two levels when both prove the same criterion.
 | 2026-12-01 | 5 | Phase 5 frontend: S11 AuditLog, M3 RaiseDispute; audit.ts + disputes.ts backend | lint OK, typecheck OK, unit ≥121, pgTAP 119/119, integration ≥58, build OK | PR #72, 71bfd409234625d2420282e34c4a414a0bc05098 |
 | 2026-12-01 | 6 | Phase 6 frontend: S13 Profile, M4 Delete Account, notifications panel, CSV export; TDD Red→Green→fix | lint OK, typecheck OK, unit ≥136, pgTAP 119/119, integration ≥61, build OK | PR #73, `1724979` |
 | 2026-12-04 | fix | Bug fix — Google OAuth error surface + shared TopBar: auth/callback captures exchangeCodeForSession error and redirects to /log-in?auth=failed; LogIn screen shows error banner; shared TopBar.tsx replaces hardcoded "ND" avatar in MyStokvels/StokvelHome/Members; layout.tsx mounts TopBar with computed initials | lint OK, typecheck OK, unit 145/145, integration 61/61, pgTAP 119/119, build OK | PR #74, `1fe3f4a` |
+| 2026-12-04 | fix | Bug fix — bell deduplication + TopBar migration: moved functional NotificationsBell from AppNav (3 mounts) to shared TopBar (1 mount); MESSAGES.timeAgoMinutes/Hours/Days replace inline strings; loadFailed prop surfaces MESSAGES.couldNotLoad when fetch fails; inert Bell icon in TopBar replaced with live component | lint OK, typecheck OK, unit 147/147 (+2), pgTAP 119/119, integration 31 passed/10 auth-timeout/20 skipped (env), build OK (main workspace) | PR #75, `78345b4` |
 | — | 7 | Not started | — | — |
 
 ---
