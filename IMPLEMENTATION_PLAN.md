@@ -1126,7 +1126,8 @@ The same ID may be used at two levels when both prove the same criterion.
 | 2026-11-28 | 3 | Phase 3 frontend: S7 Stokvel Home, S8 Contributions Ledger, M1 Record Contribution modal — TDD Red→Green→fix, design-token compliance, Supabase helpers wired (listMembers, getStokvelById, listContributions), organizer guard, cycle metadata derived | lint OK, typecheck OK, 42 unit/component tests pass, build pass; CI green | PR #67 (backend), PR #68 (frontend), merge SHA `53f1d88` |
 | 2026-11-30 | 4 | Phase 4 frontend: S9 PayoutsScreen, M2 SchedulePayout modal, M6 MarkPayoutPaid modal, payouts/page.tsx RSC, 3 MESSAGES keys (noPayouts, payoutScheduled, payoutMarkedPaid); TDD Red→Green, full gate | lint OK, typecheck OK, unit 109/109, pgTAP 119/119, integration 48/48, build OK; CI green | PR #70, `9df7f7f` |
 | 2026-12-01 | 5 | Phase 5 frontend: S11 AuditLog, M3 RaiseDispute; audit.ts + disputes.ts backend | lint OK, typecheck OK, unit ≥121, pgTAP 119/119, integration ≥58, build OK | PR #72, 71bfd409234625d2420282e34c4a414a0bc05098 |
-| — | 6 | Not started | — | — |
+| 2026-12-01 | 6 | Phase 6 frontend: S13 Profile, M4 Delete Account, notifications panel, CSV export; TDD Red→Green→fix | lint OK, typecheck OK, unit ≥136, pgTAP 119/119, integration ≥61, build OK | PR #73, `1724979` |
+| 2026-12-04 | fix | Bug fix — Google OAuth error surface + shared TopBar: auth/callback captures exchangeCodeForSession error and redirects to /log-in?auth=failed; LogIn screen shows error banner; shared TopBar.tsx replaces hardcoded "ND" avatar in MyStokvels/StokvelHome/Members; layout.tsx mounts TopBar with computed initials | lint OK, typecheck OK, unit 145/145, integration 61/61, pgTAP 119/119, build OK | PR #74, `1fe3f4a` |
 | — | 7 | Not started | — | — |
 
 ---
