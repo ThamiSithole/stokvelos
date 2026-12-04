@@ -19,6 +19,7 @@ export function LogIn({
   loading = false,
   error,
   offline = false,
+  authFailed = false,
   successBanner,
 }: {
   onSubmit: (values: LogInValues) => void;
@@ -28,6 +29,7 @@ export function LogIn({
   loading?: boolean;
   error?: string;
   offline?: boolean;
+  authFailed?: boolean;
   successBanner?: string;
 }) {
   const [email, setEmail] = useState("");
@@ -62,6 +64,11 @@ export function LogIn({
       {error && (
         <div className="w-full max-w-sm mb-3">
           <Banner variant="error">{error}</Banner>
+        </div>
+      )}
+      {authFailed && (
+        <div className="w-full max-w-sm mb-3">
+          <Banner variant="error">{MESSAGES.noConnection}</Banner>
         </div>
       )}
       {successBanner && (

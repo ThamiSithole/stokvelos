@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { AppNav } from "@/components/AppNav";
+import { TopBar } from "@/components/TopBar";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -27,6 +28,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       />
       {/* pb-14 md:pb-0 reserves space for the fixed bottom nav on mobile */}
       <div className="flex flex-1 flex-col min-w-0 pb-14 md:pb-0">
+        <header className="sticky top-0 z-40 flex items-center justify-end gap-3 border-b border-border bg-surface px-6 py-3">
+          <TopBar userInitials={initials} userName={parts[0] ?? fullName} />
+        </header>
         {children}
       </div>
     </div>

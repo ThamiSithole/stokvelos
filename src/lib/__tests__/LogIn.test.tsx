@@ -38,6 +38,11 @@ describe("T-US2-1 / T-S3-1 Log In (S3)", () => {
     expect(screen.getByRole("button", { name: "Log in" })).toBeDisabled();
   });
 
+  it("T-AUTH-3 shows the no-connection error banner when the OAuth exchange failed", () => {
+    renderLogIn({ authFailed: true });
+    expect(screen.getByRole("alert")).toHaveTextContent("No connection.");
+  });
+
   it("C5 forgot password opens the inline reset form and confirms with exact copy", () => {
     const onReset = vi.fn();
     renderLogIn({ onReset });

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import {
   ArrowLeft,
-  Bell,
   Share2,
   ShieldCheck,
   BookOpen,
@@ -81,22 +80,7 @@ export function StokvelHome({
             ))}
           </span>
         </nav>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="Notifications"
-            className="text-text-secondary hover:text-text"
-          >
-            <Bell size={20} aria-hidden="true" />
-          </button>
-          <Link
-            href="/profile"
-            aria-label="Profile"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-white"
-          >
-            ND
-          </Link>
-        </div>
+        {/* Shared user avatar/notifications live in the (app) layout TopBar */}
       </header>
 
       <main className="flex-1 space-y-6 p-6">

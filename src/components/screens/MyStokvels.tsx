@@ -3,7 +3,6 @@
 import Link from "next/link";
 import {
   Search,
-  Bell,
   PlusCircle,
   Link2,
   Inbox,
@@ -46,24 +45,13 @@ export function MyStokvels({
 
   return (
     <div className="flex flex-1 flex-col">
-      {/* Top bar */}
+      {/* Top bar — shared user avatar/notifications live in the (app) layout TopBar */}
       <header className="flex items-center justify-between border-b border-border bg-surface px-6 py-4">
         <h1 className="text-xl font-bold text-text">Stokvel Trust Hub</h1>
         <div className="flex items-center gap-3">
           <button type="button" aria-label="Search" className="text-text-secondary hover:text-text">
             <Search size={20} aria-hidden="true" />
           </button>
-          <button type="button" aria-label="Notifications" className="relative text-text-secondary hover:text-text">
-            <Bell size={20} aria-hidden="true" />
-            {stokvels.length > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-warning text-[9px] font-bold text-white">
-                {stokvels.length}
-              </span>
-            )}
-          </button>
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
-            ND
-          </div>
         </div>
       </header>
 

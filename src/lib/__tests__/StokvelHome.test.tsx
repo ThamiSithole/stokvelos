@@ -68,4 +68,10 @@ describe("T-S7-1 StokvelHome (S7)", () => {
     // No stat cards rendered in error state
     expect(screen.queryByText(/Managed Vault Balance/i)).not.toBeInTheDocument();
   });
+
+  it("does not render a hardcoded user avatar or notifications bell in its header", () => {
+    render(<StokvelHome {...baseProps} />);
+    expect(screen.queryByText("ND")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Notifications" })).toBeNull();
+  });
 });
