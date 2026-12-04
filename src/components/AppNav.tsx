@@ -12,7 +12,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { NotificationsBell } from "@/components/NotificationsBell";
 
 export type TabName = "Home" | "Ledger" | "Payouts" | "Audit" | "Profile";
 
@@ -79,11 +78,6 @@ export function AppNav({
             </p>
             <p className="text-[10px] text-text-secondary leading-tight">R2-B Refined Ledger</p>
           </div>
-        </div>
-
-        {/* OP24 notifications bell (desktop sidebar) */}
-        <div className="flex justify-end border-b border-border px-4 py-2">
-          <NotificationsBell />
         </div>
 
         {/* Nav items */}
@@ -155,9 +149,6 @@ export function AppNav({
             <rect x="14" y="3" width="4" height="16" rx="2" fill="#f9a825" opacity="0.85" />
           </svg>
         </div>
-
-        {/* OP24 notifications bell (icon rail) */}
-        <NotificationsBell />
 
         {/* Icons */}
         <nav className="flex flex-col gap-2" aria-label="Icon navigation">
@@ -240,11 +231,6 @@ export function AppNav({
           );
         })}
       </nav>
-
-      {/* ── OP24 NOTIFICATIONS BELL <768px ── */}
-      <div className="fixed right-3 top-3 z-30 md:hidden">
-        <NotificationsBell />
-      </div>
     </>
   );
 }

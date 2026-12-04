@@ -73,6 +73,10 @@ export const MESSAGES = {
 
   // Notifications (OP24, PRD §4.5)
   noNotifications: "No notifications yet.",
+  // Relative timestamps rendered by the notifications panel; no hardcoded copy.
+  timeAgoMinutes: (n: number) => `${n}m ago`,
+  timeAgoHours: (n: number) => `${n}h ago`,
+  timeAgoDays: (n: number) => `${n}d ago`,
 
   // Export (OP23, US14)
   couldNotExport: "Couldn't export. Try again.",

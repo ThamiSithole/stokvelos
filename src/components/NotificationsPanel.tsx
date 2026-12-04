@@ -5,19 +5,21 @@ import { MESSAGES } from "@/lib/messages";
 import type { Notification } from "@/lib/api/notifications";
 
 function timeAgo(iso: string): string {
-  const diff = Date.now() - new Date(iso).getTime();
-  const mins = Math.floor(diff / 60000);
-  if (mins < 60) return `${mins}m ago`;
+  const mins = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));
+  if (mins < 60) return MESSAGES.timeAgoMinutes(mins);
   const hours = Math.floor(mins / 60);
-  if (hours < 24) return `${hours}h ago`;
-  return `${Math.floor(hours / 24)}d ago`;
+  if (hours < 24) return MESSAGES.timeAgoHours(hours);
+  return MESSAGES.timeAgoDays(Math.floor(hours / 24));
 }
 
 export function NotificationsPanel({
   notifications,
+  loadFailed = false,
   defaultOpen = false,
 }: {
   notifications: Notification[];
+  /** True when the client-side fetch failed; shows MESSAGES.couldNotLoad. */
+  loadFailed?: boolean;
   defaultOpen?: boolean;
 }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -53,7 +55,11 @@ export function NotificationsPanel({
             {MESSAGES.notificationsTitle}
           </p>
         </div>
-        {notifications.length === 0 ? (
+        {loadFailed ? (
+          <p role="alert" className="px-4 py-6 text-center text-sm text-text-secondary">
+            {MESSAGES.couldNotLoad}
+          </p>
+        ) : notifications.length === 0 ? (
           <p className="px-4 py-6 text-center text-sm text-text-secondary">
             {MESSAGES.noNotifications}
           </p>
