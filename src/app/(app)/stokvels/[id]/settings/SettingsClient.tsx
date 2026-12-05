@@ -2,7 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { StokvelSettings } from "@/components/screens/StokvelSettings";
+import { TopBarActions } from "@/components/TopBarActions";
+import { Banner } from "@/components/Banner";
+import { Spinner } from "@/components/Spinner";
 import { createClient } from "@/lib/supabase/client";
 import { deleteStokvel, getStokvel, listMembers, setRotationOrder, updateStokvel } from "@/lib/api/stokvels";
 import type { Member, Stokvel } from "@/lib/api/types";
@@ -47,7 +52,22 @@ export function SettingsClient({
 
   if (loading || !stokvel) {
     return (
-      <div className="p-4 text-sm text-text-secondary">{loading ? "Loading…" : error ?? MESSAGES.couldNotLoad}</div>
+      <div className="flex flex-1 flex-col">
+        <header className="flex items-center justify-between border-b border-border bg-surface px-6 py-4">
+          <Link href={`/stokvels/${stokvelId}`} className="flex items-center gap-1 text-sm text-text-secondary hover:text-text">
+            <ArrowLeft size={16} aria-hidden="true" />
+            Back to Stokvel
+          </Link>
+          <TopBarActions userInitials={userInitials} userName={userName} />
+        </header>
+        <div className="flex flex-1 flex-col p-6">
+          {loading ? (
+            <div className="flex justify-center py-16"><Spinner size="lg" /></div>
+          ) : (
+            <Banner variant="error">{error ?? MESSAGES.couldNotLoad}</Banner>
+          )}
+        </div>
+      </div>
     );
   }
 

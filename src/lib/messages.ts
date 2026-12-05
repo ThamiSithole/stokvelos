@@ -117,6 +117,12 @@ export const MESSAGES = {
 
   // Notifications (OP24)
   notificationsTitle: "Notifications",
+
+  // Unified header search & loading (TopBarActions / screen shells)
+  search: "Search",
+  searchPlaceholder: "Search…",
+  closeSearch: "Close search",
+  loading: "Loading…",
 } as const;
 
 export type MessageKey = keyof typeof MESSAGES;

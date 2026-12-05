@@ -44,14 +44,14 @@ export function MyStokvels({
 }) {
   const [search, setSearch] = useState("");
   const showStaleness = Boolean(cachedAt && isStale(cachedAt));
-  const totalAssets = stokvels.reduce(
-    (sum, s) => sum + s.contributionAmount * (memberCounts[s.id] ?? 10),
-    0,
-  );
   const normalizedSearch = search.trim().toLowerCase();
   const filteredStokvels = normalizedSearch
     ? stokvels.filter((s) => s.name.toLowerCase().includes(normalizedSearch))
     : stokvels;
+  const totalAssets = filteredStokvels.reduce(
+    (sum, s) => sum + s.contributionAmount * (memberCounts[s.id] ?? 10),
+    0,
+  );
 
   return (
     <div className="flex flex-1 flex-col">

@@ -54,8 +54,8 @@ describe("T-S4-1 My Stokvels (S4)", () => {
     expect(screen.getByText("Cape Town Crew")).toBeInTheDocument();
 
     // Expand the search input in the unified header and type a query.
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
-    const input = screen.getByLabelText("Search");
+    fireEvent.click(screen.getByRole("button", { name: MESSAGES.search }));
+    const input = screen.getByLabelText(MESSAGES.search);
     fireEvent.change(input, { target: { value: "soweto" } });
 
     // Matching card stays, non-matching card is filtered out.

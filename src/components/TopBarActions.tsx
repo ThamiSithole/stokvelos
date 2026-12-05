@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Search, X } from "lucide-react";
 import { NotificationsBell } from "@/components/NotificationsBell";
+import { MESSAGES } from "@/lib/messages";
 
 /**
  * Right-side cluster for the unified screen header: optional search toggle,
@@ -35,14 +36,14 @@ export function TopBarActions({
                 autoFocus
                 value={search ?? ""}
                 onChange={(e) => onSearchChange!(e.target.value)}
-                placeholder="Search…"
-                aria-label="Search"
+                placeholder={MESSAGES.searchPlaceholder}
+                aria-label={MESSAGES.search}
                 className="w-44 rounded-xl border border-border bg-surface py-1.5 pl-8 pr-8 text-sm text-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
               />
               <button
                 type="button"
                 onClick={() => { setShowSearch(false); onSearchChange!(""); }}
-                aria-label="Close search"
+                aria-label={MESSAGES.closeSearch}
                 className="absolute right-2 top-1/2 -translate-y-1/2 text-text-secondary hover:text-text"
               >
                 <X size={14} aria-hidden="true" />
@@ -51,7 +52,7 @@ export function TopBarActions({
           ) : (
             <button type="button" onClick={() => setShowSearch(true)}
               className="flex h-9 w-9 items-center justify-center rounded-xl text-text-secondary hover:text-text">
-              <span className="sr-only">Search</span>
+              <span className="sr-only">{MESSAGES.search}</span>
               <Search size={20} aria-hidden="true" />
             </button>
           )}

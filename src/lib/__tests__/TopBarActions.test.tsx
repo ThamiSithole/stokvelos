@@ -38,28 +38,28 @@ describe("T-TOPBAR-1 shared TopBarActions cluster", () => {
     render(<TopBarActions onSearchChange={onSearchChange} />);
 
     // Collapsed state: the Search button is present, the input is not.
-    const searchButton = screen.getByRole("button", { name: "Search" });
-    expect(screen.queryByLabelText("Search")).toBeNull();
+    const searchButton = screen.getByRole("button", { name: MESSAGES.search });
+    expect(screen.queryByLabelText(MESSAGES.search)).toBeNull();
 
     // Expanding replaces the button with the input.
     fireEvent.click(searchButton);
-    const input = screen.getByLabelText("Search");
-    expect(screen.queryByRole("button", { name: "Search" })).toBeNull();
+    const input = screen.getByLabelText(MESSAGES.search);
+    expect(screen.queryByRole("button", { name: MESSAGES.search })).toBeNull();
 
     fireEvent.change(input, { target: { value: "Soweto" } });
     expect(onSearchChange).toHaveBeenCalledWith("Soweto");
 
     // Close search hides the input, restores the button and resets the query.
-    fireEvent.click(screen.getByRole("button", { name: "Close search" }));
+    fireEvent.click(screen.getByRole("button", { name: MESSAGES.closeSearch }));
     expect(onSearchChange).toHaveBeenLastCalledWith("");
-    expect(screen.queryByLabelText("Search")).toBeNull();
-    expect(screen.getByRole("button", { name: "Search" })).toBeInTheDocument();
+    expect(screen.queryByLabelText(MESSAGES.search)).toBeNull();
+    expect(screen.getByRole("button", { name: MESSAGES.search })).toBeInTheDocument();
   });
 
   it("without onSearchChange there is no Search control (only the bell)", () => {
     render(<TopBarActions userInitials="NK" userName="Nomsa Khumalo" />);
-    expect(screen.queryByLabelText("Search")).toBeNull();
-    expect(screen.queryByRole("button", { name: "Search" })).toBeNull();
+    expect(screen.queryByLabelText(MESSAGES.search)).toBeNull();
+    expect(screen.queryByRole("button", { name: MESSAGES.search })).toBeNull();
     expect(
       screen.getByRole("button", { name: MESSAGES.notificationsTitle }),
     ).toBeInTheDocument();

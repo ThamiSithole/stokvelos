@@ -17,7 +17,6 @@ export function JoinViaInvite({
   onJoin,
   onBack,
   onDecline,
-  onSwitchAccount,
   userInitials,
   userName,
 }: {
@@ -28,7 +27,6 @@ export function JoinViaInvite({
   onJoin: () => void;
   onBack?: () => void;
   onDecline?: () => void;
-  onSwitchAccount?: () => void;
   userInitials?: string;
   userName?: string;
 }) {
