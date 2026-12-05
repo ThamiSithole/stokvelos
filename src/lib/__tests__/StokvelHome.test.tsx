@@ -1,11 +1,33 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { StokvelHome } from "@/components/screens/StokvelHome";
+import { MESSAGES } from "@/lib/messages";
+
+// The unified screen header renders the functional NotificationsBell.
+vi.mock("@/lib/api/notifications", () => ({
+  getNotifications: vi.fn(async () => ({ ok: true, data: [] })),
+}));
+vi.mock("@/lib/supabase/client", () => ({
+  createClient: vi.fn(() => ({})),
+}));
 
 const baseProps = {
   stokvelId: "aaaaaaaa-0000-0000-0000-000000000001",
   stokvelName: "Soweto Savers",
 };
+
+/**
+ * The screen keeps its own <header> (back link + stokvel name on the left,
+ * shared TopBarActions on the right) in every state, so there is exactly one
+ * top bar per screen.
+ */
+function expectUnifiedHeader() {
+  expect(
+    screen.getByRole("link", { name: /Back to My Stokvels/i }),
+  ).toHaveAttribute("href", "/stokvels");
+  const bell = screen.getByRole("button", { name: MESSAGES.notificationsTitle });
+  expect(bell).toHaveAttribute("aria-controls", "notifications-panel");
+}
 
 describe("T-S7-1 StokvelHome (S7)", () => {
   it("renders stokvel name, breadcrumb, stats, hub heading, operation cards and recent activity", () => {
@@ -14,9 +36,7 @@ describe("T-S7-1 StokvelHome (S7)", () => {
     // Stokvel name appears
     expect(screen.getByText("Soweto Savers")).toBeInTheDocument();
 
-    // Breadcrumb back to /stokvels
-    const backLink = screen.getByRole("link", { name: /Back to My Stokvels/i });
-    expect(backLink).toHaveAttribute("href", "/stokvels");
+    expectUnifiedHeader();
 
     // Stat section labels
     expect(screen.getByText(/Managed Vault Balance/i)).toBeInTheDocument();
@@ -56,22 +76,25 @@ describe("T-S7-1 StokvelHome (S7)", () => {
     expect(screen.getByText(/Recent Verified Activity/i)).toBeInTheDocument();
   });
 
-  it("shows a Spinner when loading", () => {
+  it("shows a Spinner when loading, with the unified header still rendered", () => {
     render(<StokvelHome {...baseProps} loading />);
     expect(screen.getByRole("status", { name: "Loading" })).toBeInTheDocument();
+    expectUnifiedHeader();
   });
 
-  it("shows an error banner and no stat cards when error is provided", () => {
+  it("shows an error banner and no stat cards when error is provided, with the unified header still rendered", () => {
     render(<StokvelHome {...baseProps} error="Couldn't load. Try again." />);
     const alert = screen.getByRole("alert");
     expect(alert).toHaveTextContent("Couldn't load. Try again.");
     // No stat cards rendered in error state
     expect(screen.queryByText(/Managed Vault Balance/i)).not.toBeInTheDocument();
+    expectUnifiedHeader();
   });
 
-  it("does not render a hardcoded user avatar or notifications bell in its header", () => {
+  it("renders the functional shared bell in its header, not a hardcoded avatar", () => {
     render(<StokvelHome {...baseProps} />);
     expect(screen.queryByText("ND")).toBeNull();
-    expect(screen.queryByRole("button", { name: "Notifications" })).toBeNull();
+    const bell = screen.getByRole("button", { name: MESSAGES.notificationsTitle });
+    expect(bell).toHaveAttribute("aria-controls", "notifications-panel");
   });
 });
