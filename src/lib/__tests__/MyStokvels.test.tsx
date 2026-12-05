@@ -1,7 +1,16 @@
-import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, it, expect, vi } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { MyStokvels } from "@/components/screens/MyStokvels";
+import { MESSAGES } from "@/lib/messages";
 import type { Stokvel } from "@/lib/api/types";
+
+// The unified screen header renders the functional NotificationsBell.
+vi.mock("@/lib/api/notifications", () => ({
+  getNotifications: vi.fn(async () => ({ ok: true, data: [] })),
+}));
+vi.mock("@/lib/supabase/client", () => ({
+  createClient: vi.fn(() => ({})),
+}));
 
 const savers: Stokvel = {
   id: "aaaaaaaa-0000-0000-0000-000000000001",
@@ -11,6 +20,13 @@ const savers: Stokvel = {
   contributionFrequency: "weekly",
   rotationOrder: [],
   createdAt: "2026-01-01T00:00:00.000Z",
+};
+
+const crew: Stokvel = {
+  ...savers,
+  id: "aaaaaaaa-0000-0000-0000-000000000002",
+  name: "Cape Town Crew",
+  contributionAmount: 100,
 };
 
 describe("T-S4-1 My Stokvels (S4)", () => {
@@ -30,6 +46,28 @@ describe("T-S4-1 My Stokvels (S4)", () => {
     expect(screen.getByText("R250/week")).toBeInTheDocument();
   });
 
+  it("functional search: filters stokvel cards, no match shows the exact message", () => {
+    render(<MyStokvels stokvels={[savers, crew]} />);
+
+    // Both cards before searching.
+    expect(screen.getByText("Soweto Savers")).toBeInTheDocument();
+    expect(screen.getByText("Cape Town Crew")).toBeInTheDocument();
+
+    // Expand the search input in the unified header and type a query.
+    fireEvent.click(screen.getByRole("button", { name: MESSAGES.search }));
+    const input = screen.getByLabelText(MESSAGES.search);
+    fireEvent.change(input, { target: { value: "soweto" } });
+
+    // Matching card stays, non-matching card is filtered out.
+    expect(screen.getByText("Soweto Savers")).toBeInTheDocument();
+    expect(screen.queryByText("Cape Town Crew")).toBeNull();
+
+    // No match shows the exact no-results copy.
+    fireEvent.change(input, { target: { value: "zzz" } });
+    expect(screen.getByText(MESSAGES.noSearchResults)).toBeInTheDocument();
+    expect(screen.queryByText("Soweto Savers")).toBeNull();
+  });
+
   it("shows the exact load error", () => {
     render(<MyStokvels stokvels={[]} error="Couldn't load. Try again." />);
     expect(screen.getByRole("alert")).toHaveTextContent("Couldn't load. Try again.");
@@ -46,9 +84,10 @@ describe("T-S4-1 My Stokvels (S4)", () => {
     expect(screen.getByRole("status", { name: "Loading" })).toBeInTheDocument();
   });
 
-  it("does not render a hardcoded user avatar or notifications bell in its header", () => {
+  it("renders the functional shared bell in its header, not a hardcoded avatar", () => {
     render(<MyStokvels stokvels={[]} />);
     expect(screen.queryByText("ND")).toBeNull();
-    expect(screen.queryByRole("button", { name: "Notifications" })).toBeNull();
+    const bell = screen.getByRole("button", { name: MESSAGES.notificationsTitle });
+    expect(bell).toHaveAttribute("aria-controls", "notifications-panel");
   });
 });

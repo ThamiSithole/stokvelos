@@ -1,7 +1,16 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { Members } from "@/components/screens/Members";
+import { MESSAGES } from "@/lib/messages";
 import type { Member } from "@/lib/api/types";
+
+// The unified screen header renders the functional NotificationsBell.
+vi.mock("@/lib/api/notifications", () => ({
+  getNotifications: vi.fn(async () => ({ ok: true, data: [] })),
+}));
+vi.mock("@/lib/supabase/client", () => ({
+  createClient: vi.fn(() => ({})),
+}));
 
 const nomsa: Member = {
   id: "m1",
@@ -38,10 +47,11 @@ describe("T-S10-1 Members (S10)", () => {
     expect(screen.getByRole("button", { name: "Invite" })).toBeInTheDocument();
   });
 
-  it("does not render a hardcoded user avatar or notifications bell in its header", () => {
+  it("renders the functional shared bell in its header, not a hardcoded avatar", () => {
     render(<Members members={[]} {...base} />);
     expect(screen.queryByText("ND")).toBeNull();
-    expect(screen.queryByRole("button", { name: "Notifications" })).toBeNull();
+    const bell = screen.getByRole("button", { name: MESSAGES.notificationsTitle });
+    expect(bell).toHaveAttribute("aria-controls", "notifications-panel");
   });
 
   it("hides organizer actions for a plain member", () => {

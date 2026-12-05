@@ -33,6 +33,7 @@ export const MESSAGES = {
   inviteUsed: "This invite has already been used.",
   emptyStokvels: "You're not in any stokvel yet. Create one or join with a link.",
   noMembers: "No members yet. Invite someone.",
+  noSearchResults: "No stokvels match your search.",
   memberJoined: "Member joined.",
   memberRemoved: "Member removed.",
   memberRemoveUnpaid: (name: string) =>
@@ -116,6 +117,12 @@ export const MESSAGES = {
 
   // Notifications (OP24)
   notificationsTitle: "Notifications",
+
+  // Unified header search & loading (TopBarActions / screen shells)
+  search: "Search",
+  searchPlaceholder: "Search…",
+  closeSearch: "Close search",
+  loading: "Loading…",
 } as const;
 
 export type MessageKey = keyof typeof MESSAGES;

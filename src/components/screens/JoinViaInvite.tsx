@@ -5,6 +5,7 @@ import { Banner } from "@/components/Banner";
 import { Button } from "@/components/Button";
 import { Spinner } from "@/components/Spinner";
 import { MESSAGES } from "@/lib/messages";
+import { TopBarActions } from "@/components/TopBarActions";
 import type { InvitePreview } from "@/lib/api/types";
 
 /** S6 — Join via Invite. Matches visual design in docs/designs/S6.png exactly. */
@@ -16,6 +17,8 @@ export function JoinViaInvite({
   onJoin,
   onBack,
   onDecline,
+  userInitials,
+  userName,
 }: {
   preview?: InvitePreview;
   loading?: boolean;
@@ -24,7 +27,8 @@ export function JoinViaInvite({
   onJoin: () => void;
   onBack?: () => void;
   onDecline?: () => void;
-  onSwitchAccount?: () => void;
+  userInitials?: string;
+  userName?: string;
 }) {
   return (
     <div className="flex flex-1 flex-col">
@@ -41,11 +45,12 @@ export function JoinViaInvite({
         </button>
         <span className="text-border">|</span>
         <h1 className="text-xl font-bold text-text">Join via Invite</h1>
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-3">
           <span className="flex items-center gap-1.5 rounded-full border border-primary/30 bg-green-50 px-3 py-1 text-xs font-semibold text-primary">
             <ShieldCheck size={13} aria-hidden="true" />
             NASASA Registered
           </span>
+          <TopBarActions userInitials={userInitials} userName={userName} />
         </div>
       </header>
 

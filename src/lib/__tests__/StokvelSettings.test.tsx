@@ -3,6 +3,15 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { StokvelSettings } from "@/components/screens/StokvelSettings";
 import type { Member, Stokvel } from "@/lib/api/types";
 
+// The unified screen header renders the functional NotificationsBell.
+vi.mock("@/lib/api/notifications", () => ({
+  getNotifications: vi.fn(async () => ({ ok: true, data: [] })),
+}));
+vi.mock("@/lib/supabase/client", () => ({
+  createClient: vi.fn(() => ({})),
+}));
+
+
 const stokvel: Stokvel = {
   id: "aaaaaaaa-0000-0000-0000-000000000001",
   name: "Soweto Savers",

@@ -18,6 +18,7 @@ import {
 } from "@/lib/api/payouts";
 import { SchedulePayout } from "@/components/modals/SchedulePayout";
 import { MarkPayoutPaid } from "@/components/modals/MarkPayoutPaid";
+import { TopBarActions } from "@/components/TopBarActions";
 
 type ScreenMember = {
   id: string;
@@ -72,6 +73,8 @@ export function PayoutsScreen({
   successBanner,
   onScheduled,
   onMarkedPaid,
+  userInitials,
+  userName,
 }: {
   stokvelId: string;
   stokvelName?: string;
@@ -83,6 +86,8 @@ export function PayoutsScreen({
   successBanner?: string;
   onScheduled?: () => void;
   onMarkedPaid?: () => void;
+  userInitials?: string;
+  userName?: string;
 }) {
   const [showScheduleModal, setShowScheduleModal] = useState(false);
   const [showMarkPaidModal, setShowMarkPaidModal] = useState(false);
@@ -170,6 +175,7 @@ export function PayoutsScreen({
               Schedule
             </button>
           )}
+          <TopBarActions userInitials={userInitials} userName={userName} />
         </div>
       </header>
 

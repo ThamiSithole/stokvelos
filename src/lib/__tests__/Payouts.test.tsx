@@ -1,7 +1,16 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { PayoutsScreen } from "@/components/screens/PayoutsScreen";
 import type { PayoutData } from "@/lib/api/payouts";
+
+// The unified screen header renders the functional NotificationsBell.
+vi.mock("@/lib/api/notifications", () => ({
+  getNotifications: vi.fn(async () => ({ ok: true, data: [] })),
+}));
+vi.mock("@/lib/supabase/client", () => ({
+  createClient: vi.fn(() => ({})),
+}));
+
 
 const scheduledRow = {
   id: "p1",

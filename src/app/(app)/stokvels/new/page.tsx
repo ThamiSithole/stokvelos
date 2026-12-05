@@ -1,34 +1,16 @@
-"use client";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { deriveUserDisplay } from "@/lib/user-display";
+import { NewStokvelClient } from "./NewStokvelClient";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { CreateStokvel } from "@/components/screens/CreateStokvel";
-import { createClient } from "@/lib/supabase/client";
-import { createStokvel } from "@/lib/api/stokvels";
+export default async function NewStokvelPage() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/log-in");
 
-export default function NewStokvelPage() {
-  const router = useRouter();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string>();
-  const offline = typeof navigator !== "undefined" && !navigator.onLine;
+  const { userName, userInitials } = deriveUserDisplay(user);
 
-  return (
-    <CreateStokvel
-      loading={loading}
-      error={error}
-      offline={offline}
-      onBack={() => router.push("/stokvels")}
-      onSubmit={async (values) => {
-        setError(undefined);
-        setLoading(true);
-        const result = await createStokvel(createClient(), values);
-        setLoading(false);
-        if (!result.ok) {
-          setError(result.message);
-          return;
-        }
-        router.push(`/stokvels/${result.data.id}`);
-      }}
-    />
-  );
+  return <NewStokvelClient userName={userName} userInitials={userInitials} />;
 }

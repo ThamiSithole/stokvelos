@@ -16,6 +16,7 @@ import { createClient } from "@/lib/supabase/client";
 import type { LedgerExportData } from "@/lib/api/export";
 import { RecordContribution } from "@/components/modals/RecordContribution";
 import { ExportButton } from "@/components/ExportButton";
+import { TopBarActions } from "@/components/TopBarActions";
 
 const PAGE_SIZE = 7;
 
@@ -33,6 +34,8 @@ export function ContributionsLedger({
   exportData,
   exportError,
   onRecorded,
+  userInitials,
+  userName,
 }: {
   stokvelId: string;
   stokvelName?: string;
@@ -46,6 +49,8 @@ export function ContributionsLedger({
   exportData?: LedgerExportData;
   exportError?: string;
   onRecorded?: () => void;
+  userInitials?: string;
+  userName?: string;
 }) {
   const { rows, periods, members, totals } = ledger;
 
@@ -165,6 +170,7 @@ export function ContributionsLedger({
               + <span>Record Contribution</span>
             </button>
           )}
+          <TopBarActions userInitials={userInitials} userName={userName} />
         </div>
       </header>
 
