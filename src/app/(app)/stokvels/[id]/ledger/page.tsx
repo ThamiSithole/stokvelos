@@ -5,6 +5,7 @@ import { getLedger } from "@/lib/api/contributions";
 import { getLedgerExport, type LedgerExportData } from "@/lib/api/export";
 import { ContributionsLedger } from "@/components/screens/ContributionsLedger";
 import { MESSAGES } from "@/lib/messages";
+import { deriveUserDisplay } from "@/lib/user-display";
 
 export default async function LedgerPage({
   params,
@@ -18,6 +19,7 @@ export default async function LedgerPage({
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/log-in");
+  const { userName, userInitials } = deriveUserDisplay(user);
 
   const [stokvelResult, membersResult, ledgerResult] = await Promise.all([
     getStokvel(supabase, id),
@@ -87,6 +89,8 @@ export default async function LedgerPage({
       isOrganizer={isOrganizer}
       exportData={exportData}
       exportError={exportError}
+      userInitials={userInitials}
+      userName={userName}
       error={ledgerResult.ok ? undefined : MESSAGES.couldNotLoad}
     />
   );

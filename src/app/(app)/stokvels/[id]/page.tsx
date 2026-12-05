@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getStokvel, listMembers } from "@/lib/api/stokvels";
 import { StokvelHome } from "@/components/screens/StokvelHome";
 import { MESSAGES } from "@/lib/messages";
+import { deriveUserDisplay } from "@/lib/user-display";
 
 export default async function StokvelHomePage({
   params,
@@ -16,6 +17,7 @@ export default async function StokvelHomePage({
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/log-in");
+  const { userName, userInitials } = deriveUserDisplay(user);
 
   const stokvelResult = await getStokvel(supabase, id);
   if (!stokvelResult.ok) redirect("/stokvels");
@@ -34,6 +36,8 @@ export default async function StokvelHomePage({
       contributionAmount={stokvelResult.data.contributionAmount}
       frequency={stokvelResult.data.contributionFrequency}
       isOrganizer={isOrganizer}
+      userInitials={userInitials}
+      userName={userName}
       error={membersResult.ok ? undefined : MESSAGES.couldNotLoad}
     />
   );

@@ -9,6 +9,7 @@ import { DeleteAccountModal } from "@/components/modals/DeleteAccount";
 import { deleteAccount, signOut, updateProfile } from "@/lib/api/auth";
 import { createClient } from "@/lib/supabase/client";
 import { MESSAGES } from "@/lib/messages";
+import { TopBarActions } from "@/components/TopBarActions";
 
 /**
  * S13 — Profile & Settings. The action handlers are optional: when a handler
@@ -28,6 +29,8 @@ export function ProfileSettings({
   loading = false,
   error,
   successBanner,
+  userInitials,
+  userName,
 }: {
   userId: string;
   fullName: string;
@@ -40,6 +43,8 @@ export function ProfileSettings({
   loading?: boolean;
   error?: string;
   successBanner?: string;
+  userInitials?: string;
+  userName?: string;
 }) {
   const [nameValue, setNameValue] = useState(fullName);
   const [phoneValue, setPhoneValue] = useState(phone);
@@ -118,18 +123,21 @@ export function ProfileSettings({
 
   return (
     <div className="flex flex-1 flex-col">
-      {/* Page header */}
-      <div className="border-b border-border bg-surface px-6 py-4">
-        <Link
-          href="/stokvels"
-          className="mb-2 inline-flex items-center gap-1.5 text-xs text-text-secondary hover:text-text"
-        >
-          <ArrowLeft size={14} aria-hidden="true" />
-          {MESSAGES.backToStokvels}
-        </Link>
-        <h1 className="text-2xl font-bold text-text">{MESSAGES.profileTitle}</h1>
-        <p className="mt-1 text-sm text-text-secondary">{MESSAGES.profileSubtitle}</p>
-      </div>
+      {/* Unified header row: page title left, shared cluster right */}
+      <header className="flex items-center justify-between border-b border-border bg-surface px-6 py-4">
+        <div>
+          <Link
+            href="/stokvels"
+            className="mb-2 inline-flex items-center gap-1.5 text-xs text-text-secondary hover:text-text"
+          >
+            <ArrowLeft size={14} aria-hidden="true" />
+            {MESSAGES.backToStokvels}
+          </Link>
+          <h1 className="text-2xl font-bold text-text">{MESSAGES.profileTitle}</h1>
+          <p className="mt-1 text-sm text-text-secondary">{MESSAGES.profileSubtitle}</p>
+        </div>
+        <TopBarActions userInitials={userInitials} userName={userName} />
+      </header>
 
       {/* Banners */}
       <div className="space-y-2 px-6 pt-4">

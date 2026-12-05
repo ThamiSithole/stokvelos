@@ -15,6 +15,7 @@ import { Badge } from "@/components/Badge";
 import { EmptyState } from "@/components/EmptyState";
 import { Spinner } from "@/components/Spinner";
 import { MESSAGES } from "@/lib/messages";
+import { TopBarActions } from "@/components/TopBarActions";
 import type { Member } from "@/lib/api/types";
 
 const PAGE_SIZE = 8;
@@ -30,6 +31,8 @@ export function Members({
   successBanner,
   onInvite,
   onRemove,
+  userInitials,
+  userName,
 }: {
   stokvelId?: string;
   members: Member[];
@@ -40,6 +43,8 @@ export function Members({
   successBanner?: string;
   onInvite: () => void;
   onRemove: (member: Member) => void;
+  userInitials?: string;
+  userName?: string;
 }) {
   const [filter, setFilter] = useState<"all" | "organizer" | "member">("all");
   const [search, setSearch] = useState("");
@@ -99,7 +104,12 @@ export function Members({
             Cycle 08/12 Active
           </span>
         </div>
-        {/* Shared user avatar/notifications live in the (app) layout TopBar */}
+        <TopBarActions
+          userInitials={userInitials}
+          userName={userName}
+          search={search}
+          onSearchChange={(value) => { setSearch(value); setPage(1); }}
+        />
       </header>
 
       <main className="flex-1 space-y-5 p-6">

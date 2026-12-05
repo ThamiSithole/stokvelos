@@ -12,6 +12,7 @@ import { Banner } from "@/components/Banner";
 import { Button } from "@/components/Button";
 import { TextInput } from "@/components/TextInput";
 import { MESSAGES } from "@/lib/messages";
+import { TopBarActions } from "@/components/TopBarActions";
 import type { Frequency } from "@/lib/api/types";
 
 export type CreateStokvelValues = {
@@ -58,12 +59,16 @@ export function CreateStokvel({
   loading = false,
   error,
   offline = false,
+  userInitials,
+  userName,
 }: {
   onSubmit: (values: CreateStokvelValues) => void;
   onBack?: () => void;
   loading?: boolean;
   error?: string;
   offline?: boolean;
+  userInitials?: string;
+  userName?: string;
 }) {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -123,9 +128,7 @@ export function CreateStokvel({
           <span className="hidden items-center gap-1.5 text-xs font-semibold text-text-secondary sm:flex">
             🔒 Ledger Synced
           </span>
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
-            ND
-          </div>
+          <TopBarActions userInitials={userInitials} userName={userName} />
         </div>
       </header>
 

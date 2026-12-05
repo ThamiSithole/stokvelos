@@ -2,6 +2,15 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ProfileSettings } from "@/components/screens/ProfileSettings";
 
+// The unified screen header renders the functional NotificationsBell.
+vi.mock("@/lib/api/notifications", () => ({
+  getNotifications: vi.fn(async () => ({ ok: true, data: [] })),
+}));
+vi.mock("@/lib/supabase/client", () => ({
+  createClient: vi.fn(() => ({})),
+}));
+
+
 const baseProps = {
   userId: "u1",
   fullName: "Nomsa Dlamini",

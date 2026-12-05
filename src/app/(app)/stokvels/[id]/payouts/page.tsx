@@ -4,6 +4,7 @@ import { getStokvel, listMembers } from "@/lib/api/stokvels";
 import { getPayouts } from "@/lib/api/payouts";
 import { PayoutsScreen } from "@/components/screens/PayoutsScreen";
 import { MESSAGES } from "@/lib/messages";
+import { deriveUserDisplay } from "@/lib/user-display";
 
 export default async function PayoutsPage({
   params,
@@ -17,6 +18,7 @@ export default async function PayoutsPage({
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/log-in");
+  const { userName, userInitials } = deriveUserDisplay(user);
 
   const [stokvelResult, membersResult, payoutsResult] = await Promise.all([
     getStokvel(supabase, id),
@@ -52,6 +54,8 @@ export default async function PayoutsPage({
       payoutData={payoutsResult.ok ? payoutsResult.data : emptyPayoutData}
       members={screenMembers}
       isOrganizer={isOrganizer}
+      userInitials={userInitials}
+      userName={userName}
       error={payoutsResult.ok ? undefined : MESSAGES.couldNotLoad}
     />
   );

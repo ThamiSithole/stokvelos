@@ -16,6 +16,7 @@ import {
 } from "@/lib/api/disputes";
 import { createClient } from "@/lib/supabase/client";
 import { RaiseDispute } from "@/components/modals/RaiseDispute";
+import { TopBarActions } from "@/components/TopBarActions";
 
 function getInitials(name: string) {
   const parts = name.trim().split(" ");
@@ -57,6 +58,8 @@ export function AuditLog({
   successBanner: successBannerProp,
   onDisputeRaised,
   onDisputeResolved,
+  userInitials,
+  userName,
 }: {
   stokvelId: string;
   stokvelName?: string;
@@ -69,6 +72,8 @@ export function AuditLog({
   successBanner?: string;
   onDisputeRaised?: () => void;
   onDisputeResolved?: () => void;
+  userInitials?: string;
+  userName?: string;
 }) {
   const [showRaiseModal, setShowRaiseModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -185,6 +190,7 @@ export function AuditLog({
               Raise Dispute
             </button>
           )}
+          <TopBarActions userInitials={userInitials} userName={userName} />
         </div>
       </header>
 

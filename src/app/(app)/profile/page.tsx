@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ProfileSettings } from "@/components/screens/ProfileSettings";
+import { deriveUserDisplay } from "@/lib/user-display";
 
 export default async function ProfilePage() {
   const supabase = await createClient();
@@ -8,6 +9,7 @@ export default async function ProfilePage() {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/log-in");
+  const { userName, userInitials } = deriveUserDisplay(user);
 
   const { data: profile } = await supabase
     .from("profiles")
@@ -23,6 +25,8 @@ export default async function ProfilePage() {
       fullName={profile?.full_name ?? ""}
       phone={profile?.phone ?? ""}
       email={user.email ?? ""}
+      userName={userName}
+      userInitials={userInitials}
     />
   );
 }

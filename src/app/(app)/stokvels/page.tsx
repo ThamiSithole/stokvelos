@@ -1,33 +1,16 @@
-"use client";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { deriveUserDisplay } from "@/lib/user-display";
+import { MyStokvelsClient } from "./MyStokvelsClient";
 
-import { useEffect, useState } from "react";
-import { MyStokvels } from "@/components/screens/MyStokvels";
-import { createClient } from "@/lib/supabase/client";
-import { listMyStokvels } from "@/lib/api/stokvels";
-import type { Stokvel } from "@/lib/api/types";
+export default async function MyStokvelsPage() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/log-in");
 
+  const { userName, userInitials } = deriveUserDisplay(user);
 
-export default function MyStokvelsPage() {
-  const [stokvels, setStokvels] = useState<Stokvel[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string>();
-  const offline = typeof navigator !== "undefined" && !navigator.onLine;
-
-  useEffect(() => {
-    let active = true;
-    (async () => {
-      const result = await listMyStokvels(createClient());
-      if (!active) return;
-      if (result.ok) setStokvels(result.data);
-      else setError(result.message);
-      setLoading(false);
-    })();
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  return (
-    <MyStokvels stokvels={stokvels} loading={loading} error={error} offline={offline} />
-  );
+  return <MyStokvelsClient userName={userName} userInitials={userInitials} />;
 }

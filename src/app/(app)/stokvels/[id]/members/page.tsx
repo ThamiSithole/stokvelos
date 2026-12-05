@@ -10,6 +10,7 @@ import { listMembers, removeMember } from "@/lib/api/stokvels";
 import { createInvite } from "@/lib/api/invites";
 import type { Member } from "@/lib/api/types";
 import { MESSAGES } from "@/lib/messages";
+import { deriveUserDisplay } from "@/lib/user-display";
 
 export default function MembersPage() {
   const params = useParams<{ id: string }>();
@@ -22,6 +23,7 @@ export default function MembersPage() {
   const [inviteLink, setInviteLink] = useState("");
   const [removeTarget, setRemoveTarget] = useState<Member | null>(null);
   const [userId, setUserId] = useState<string>();
+  const [identity, setIdentity] = useState<{ userName: string; userInitials: string }>();
   const offline = typeof navigator !== "undefined" && !navigator.onLine;
 
   const load = useCallback(async () => {
@@ -31,6 +33,7 @@ export default function MembersPage() {
       listMembers(client, stokvelId),
     ]);
     setUserId(data.user?.id);
+    if (data.user) setIdentity(deriveUserDisplay(data.user));
     if (memberResult.ok) setMembers(memberResult.data);
     else setError(memberResult.message);
     setLoading(false);
@@ -51,6 +54,8 @@ export default function MembersPage() {
         loading={loading}
         error={error}
         offline={offline}
+        userName={identity?.userName}
+        userInitials={identity?.userInitials}
         successBanner={success}
         onInvite={async () => {
           setError(undefined);

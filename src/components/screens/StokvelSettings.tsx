@@ -17,6 +17,7 @@ import { Banner } from "@/components/Banner";
 import { Button } from "@/components/Button";
 import { TextInput } from "@/components/TextInput";
 import { MESSAGES } from "@/lib/messages";
+import { TopBarActions } from "@/components/TopBarActions";
 import type { Frequency, Member, Stokvel } from "@/lib/api/types";
 
 export type StokvelSettingsValues = {
@@ -59,6 +60,8 @@ export function StokvelSettings({
   error,
   offline = false,
   successBanner,
+  userInitials,
+  userName,
 }: {
   stokvel: Stokvel;
   members?: Member[];
@@ -69,6 +72,8 @@ export function StokvelSettings({
   error?: string;
   offline?: boolean;
   successBanner?: string;
+  userInitials?: string;
+  userName?: string;
 }) {
   const [name, setName] = useState(stokvel.name);
   const [constitution, setConstitution] = useState(stokvel.description ?? "");
@@ -151,9 +156,7 @@ export function StokvelSettings({
             <span className="h-2 w-2 rounded-full bg-success" />
             Multi-Sig Active
           </span>
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
-            ND
-          </div>
+          <TopBarActions userInitials={userInitials} userName={userName} />
         </div>
       </header>
 

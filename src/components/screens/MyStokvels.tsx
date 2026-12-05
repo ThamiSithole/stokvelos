@@ -1,8 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import {
-  Search,
   PlusCircle,
   Link2,
   Inbox,
@@ -17,6 +17,7 @@ import {
 import { Banner } from "@/components/Banner";
 import { EmptyState } from "@/components/EmptyState";
 import { Spinner } from "@/components/Spinner";
+import { TopBarActions } from "@/components/TopBarActions";
 import { MESSAGES } from "@/lib/messages";
 import { isStale, staleMessage } from "@/lib/staleness";
 import type { Stokvel } from "@/lib/api/types";
@@ -29,6 +30,8 @@ export function MyStokvels({
   error,
   offline = false,
   cachedAt,
+  userInitials,
+  userName,
 }: {
   stokvels: Stokvel[];
   memberCounts?: Record<string, number>;
@@ -36,23 +39,31 @@ export function MyStokvels({
   error?: string;
   offline?: boolean;
   cachedAt?: string;
+  userInitials?: string;
+  userName?: string;
 }) {
+  const [search, setSearch] = useState("");
   const showStaleness = Boolean(cachedAt && isStale(cachedAt));
   const totalAssets = stokvels.reduce(
     (sum, s) => sum + s.contributionAmount * (memberCounts[s.id] ?? 10),
     0,
   );
+  const normalizedSearch = search.trim().toLowerCase();
+  const filteredStokvels = normalizedSearch
+    ? stokvels.filter((s) => s.name.toLowerCase().includes(normalizedSearch))
+    : stokvels;
 
   return (
     <div className="flex flex-1 flex-col">
-      {/* Top bar — shared user avatar/notifications live in the (app) layout TopBar */}
+      {/* Unified header row: screen content left, shared cluster right */}
       <header className="flex items-center justify-between border-b border-border bg-surface px-6 py-4">
-        <h1 className="text-xl font-bold text-text">Stokvel Trust Hub</h1>
-        <div className="flex items-center gap-3">
-          <button type="button" aria-label="Search" className="text-text-secondary hover:text-text">
-            <Search size={20} aria-hidden="true" />
-          </button>
-        </div>
+        <h1 className="text-xl font-bold text-text">My Stokvels</h1>
+        <TopBarActions
+          userInitials={userInitials}
+          userName={userName}
+          search={search}
+          onSearchChange={setSearch}
+        />
       </header>
 
       <main className="flex-1 space-y-6 p-6">
@@ -70,13 +81,10 @@ export function MyStokvels({
 
         {/* Page heading row */}
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h2 className="text-3xl font-bold text-text">My Stokvels</h2>
-            <p className="mt-1 max-w-xl text-sm text-text-secondary">
+          <p className="max-w-xl text-sm text-text-secondary">
               Active communal rotational savings, investment trusts, and verified burial society
               liquidity pools under your direct administration.
-            </p>
-          </div>
+          </p>
           <div className="flex items-center gap-3">
             <Link
               href="/stokvels/new"
@@ -149,6 +157,11 @@ export function MyStokvels({
           <div className="flex justify-center py-16" aria-label="Loading">
             <Spinner size="lg" />
           </div>
+        ) : normalizedSearch && filteredStokvels.length === 0 ? (
+          <EmptyState
+            icon={<Inbox aria-hidden="true" size={32} className="text-text-secondary" />}
+            message={MESSAGES.noSearchResults}
+          />
         ) : stokvels.length === 0 ? (
           <EmptyState
             icon={<Inbox aria-hidden="true" size={32} className="text-text-secondary" />}
@@ -174,7 +187,7 @@ export function MyStokvels({
           <section>
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-base font-bold text-text">
-                Active Associations ({stokvels.length})
+                Active Associations ({filteredStokvels.length})
               </h3>
               <p className="text-xs text-text-secondary">
                 Auto-syncing via South African Reserve Protocol{" "}
@@ -182,7 +195,7 @@ export function MyStokvels({
               </p>
             </div>
             <ul className="space-y-4">
-              {stokvels.map((stokvel, idx) => {
+              {filteredStokvels.map((stokvel, idx) => {
                 const count = memberCounts[stokvel.id] ?? 15;
                 const cyclePot = stokvel.contributionAmount * count;
                 const collected = Math.round(count * 0.93);

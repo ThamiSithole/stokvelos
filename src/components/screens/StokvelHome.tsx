@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Banner } from "@/components/Banner";
 import { Spinner } from "@/components/Spinner";
+import { TopBarActions } from "@/components/TopBarActions";
 import { MESSAGES } from "@/lib/messages";
 
 /** S7 — Stokvel Home. Matches visual design in docs/designs/S7.png exactly. */
@@ -29,6 +30,8 @@ export function StokvelHome({
   isOrganizer = false,
   loading = false,
   error,
+  userInitials,
+  userName,
 }: {
   stokvelId: string;
   stokvelName: string;
@@ -40,30 +43,17 @@ export function StokvelHome({
   isOrganizer?: boolean;
   loading?: boolean;
   error?: string;
+  userInitials?: string;
+  userName?: string;
 }) {
   const vaultTotal = contributionAmount * memberCount;
   const reserveAmount = Math.round(vaultTotal * 0.4);
   const freq = frequency === "weekly" ? "weekly" : frequency === "bi-weekly" ? "bi-weekly" : "monthly";
 
-  if (loading) {
-    return (
-      <div className="flex flex-1 items-center justify-center py-20" aria-label="Loading">
-        <Spinner size="lg" />
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="flex flex-1 flex-col p-6">
-        <Banner variant="error">{error ?? MESSAGES.couldNotLoad}</Banner>
-      </div>
-    );
-  }
-
   return (
     <div className="flex flex-1 flex-col">
-      {/* Header bar */}
+      {/* Unified header row: breadcrumb left, shared cluster right.
+          Always rendered — loading/error only swap the main content. */}
       <header className="flex items-center justify-between border-b border-border bg-surface px-6 py-4">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
           <Link
@@ -80,9 +70,18 @@ export function StokvelHome({
             ))}
           </span>
         </nav>
-        {/* Shared user avatar/notifications live in the (app) layout TopBar */}
+        <TopBarActions userInitials={userInitials} userName={userName} />
       </header>
 
+      {loading ? (
+        <div className="flex flex-1 items-center justify-center py-20" aria-label="Loading">
+          <Spinner size="lg" />
+        </div>
+      ) : error ? (
+        <div className="flex flex-1 flex-col p-6">
+          <Banner variant="error">{error ?? MESSAGES.couldNotLoad}</Banner>
+        </div>
+      ) : (
       <main className="flex-1 space-y-6 p-6">
         {/* Page heading */}
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -520,6 +519,7 @@ export function StokvelHome({
           </aside>
         </div>
       </main>
+      )}
     </div>
   );
 }

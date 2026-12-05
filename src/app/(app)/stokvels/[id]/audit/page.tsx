@@ -5,6 +5,7 @@ import { getAuditLog } from "@/lib/api/audit";
 import { getDisputes } from "@/lib/api/disputes";
 import { AuditLog } from "@/components/screens/AuditLog";
 import { MESSAGES } from "@/lib/messages";
+import { deriveUserDisplay } from "@/lib/user-display";
 
 export default async function AuditPage({
   params,
@@ -15,6 +16,7 @@ export default async function AuditPage({
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/log-in");
+  const { userName, userInitials } = deriveUserDisplay(user);
 
   const [stokvelResult, membersResult, auditResult, disputesResult] =
     await Promise.all([
@@ -58,6 +60,8 @@ export default async function AuditPage({
       disputes={resolvedDisputes}
       isOrganizer={isOrganizer}
       isMember={isMember}
+      userInitials={userInitials}
+      userName={userName}
       error={
         !auditResult.ok || !disputesResult.ok
           ? MESSAGES.couldNotLoad
