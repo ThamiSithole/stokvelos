@@ -15,13 +15,13 @@ StokvelOS gives stokvels a shared, tamper-evident ledger and payout scheduler, s
 ## Current status
 
 - Hosted Supabase project is live with schema, RLS and auth migrations applied.
-- Accounts/roles and groups (including invites) are live. The contributions ledger, payout scheduling and audit/disputes are tracked in [#10](https://github.com/ThamiSithole/stokvelos/issues/10), [#8](https://github.com/ThamiSithole/stokvelos/issues/8) and [#2](https://github.com/ThamiSithole/stokvelos/issues/2).
+- Accounts/roles, groups, contributions ledger, payout scheduling, audit/disputes, profile/settings and invites are live; responsive checks cover 320 / 768 / 1024 / 1440. Remaining product work is tracked in [#3](https://github.com/ThamiSithole/stokvelos/issues/3), [#2](https://github.com/ThamiSithole/stokvelos/issues/2) and [#11](https://github.com/ThamiSithole/stokvelos/issues/11).
 - The demo seed migration is intentionally skipped in production; production accounts are created by signing up.
 - Smoke check (24 Nov): `/`, `/log-in`, `/sign-up` and `/privacy` returned HTTP 200; `/stokvels` redirects to log-in when signed out.
 
 ## Accounts
 
-There are no shared demo logins in production. Sign up at https://stokvelos-mu.vercel.app/sign-up with your email, confirm via the link in the confirmation email, then log in at https://stokvelos-mu.vercel.app/log-in. A new account starts with no groups, so create your first stokvel to try the organizer flows. Confirmation and password-reset links currently fall back to localhost ([#39](https://github.com/ThamiSithole/stokvelos/issues/39)); until that is fixed, the email link may not return you to the live app.
+There are no shared demo logins in production. Sign up at https://stokvelos-mu.vercel.app/sign-up with your email, confirm via the link in the confirmation email, then log in at https://stokvelos-mu.vercel.app/log-in. A new account starts with no groups, so create your first stokvel to try the organizer flows. Confirmation and password-reset links return to `/auth/callback` on the origin used to start auth; Supabase Site URL / Redirect URLs must include the live app and any local dev origin.
 
 For local development only, `supabase/migrations/0005_seed.sql` creates five `@stokvelos.app` personas (1 platform admin + 4 members) with a fixed test password. Set `SEED_TEST_PASSWORD` in `.env.local` to that same value to run the integration tests. Never use those credentials against production.
 
@@ -71,10 +71,7 @@ npm run test:e2e           # needs a running dev server
 
 ## Known issues
 
-- [#11](https://github.com/ThamiSithole/stokvelos/issues/11) — E2E suite and final smoke tests still outstanding.
-- [#39](https://github.com/ThamiSithole/stokvelos/issues/39) — sign-up and password-reset email links fall back to localhost.
-- [#41](https://github.com/ThamiSithole/stokvelos/issues/41) — CI still runs on Node 20; Node 22+ is planned.
-- [#42](https://github.com/ThamiSithole/stokvelos/issues/42) — npm audit advisories need triage.
+- [#11](https://github.com/ThamiSithole/stokvelos/issues/11) — final test/deploy checklist and human live checks still outstanding. Automated local checks and E2E are passing; human visual, Google, acceptance and Loom gates remain.
 
 ## Docs
 

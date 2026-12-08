@@ -201,6 +201,15 @@ select throws_like(
 reset request.jwt.claims;
 
 -- BR7: removal blocked while an unpaid payout exists.
+insert into public.payouts
+  (stokvel_id, member_id, amount, scheduled_date, recorded_by)
+select
+  'aaaaaaaa-0000-0000-0000-000000000001', m.id, 0.01, current_date,
+  '11111111-1111-1111-1111-111111111111'
+from public.stokvel_members m
+where m.stokvel_id = 'aaaaaaaa-0000-0000-0000-000000000001'
+  and m.user_id = '22222222-2222-2222-2222-222222222222';
+
 select throws_like(
   $$delete from public.stokvel_members
     where stokvel_id = 'aaaaaaaa-0000-0000-0000-000000000001'

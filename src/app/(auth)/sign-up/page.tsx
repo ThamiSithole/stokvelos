@@ -32,7 +32,10 @@ export default function SignUpPage() {
       onSubmit={async (values) => {
         setError(undefined);
         setLoading(true);
-        const result = await signUp(createClient(), values);
+        const result = await signUp(createClient(), {
+          ...values,
+          redirectTo: `${window.location.origin}/auth/callback`,
+        });
         setLoading(false);
         if (!result.ok) {
           setError(result.message);

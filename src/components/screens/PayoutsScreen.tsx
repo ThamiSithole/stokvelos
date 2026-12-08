@@ -142,25 +142,25 @@ export function PayoutsScreen({
 
   return (
     <div className="flex flex-1 flex-col">
-      <header className="flex items-center justify-between border-b border-border bg-surface px-6 py-4">
-        <div className="flex items-center gap-3">
+      <header className="flex flex-col gap-3 border-b border-border bg-surface px-4 py-4 md:flex-row md:items-center md:justify-between md:px-6">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
           <Link
             href={`/stokvels/${stokvelId}`}
-            className="flex items-center gap-1 text-sm text-text-secondary hover:text-text transition-colors"
+            className="flex shrink-0 items-center gap-1 text-sm text-text-secondary hover:text-text transition-colors"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             Back to Overview
           </Link>
           {stokvelName && (
-            <div className="flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1">
-              <span className="text-sm font-semibold text-text">{stokvelName}</span>
+            <div className="flex min-w-0 max-w-full items-center gap-2 rounded-full border border-border bg-surface px-3 py-1">
+              <span className="min-w-0 truncate text-sm font-semibold text-text">{stokvelName}</span>
             </div>
           )}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2 md:justify-end">
           <button
             type="button"
-            className="flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-sm font-semibold text-text shadow-sm hover:bg-surface/80 transition-colors"
+            className="flex items-center justify-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-sm font-semibold text-text shadow-sm hover:bg-surface/80 transition-colors"
           >
             Export CSV
           </button>
@@ -168,7 +168,7 @@ export function PayoutsScreen({
             <button
               type="button"
               onClick={() => setShowScheduleModal(true)}
-              className="flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary/90"
+              className="flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary/90"
               aria-label="Schedule"
             >
               <CalendarDays size={14} aria-hidden="true" />
