@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { InviteMember } from "@/components/modals/InviteMember";
 
 const link = "http://localhost:3000/join/cccccccc-0000-0000-0000-000000000004";
@@ -21,6 +21,19 @@ describe("T-M5-1 Invite Member (M5)", () => {
     render(<InviteMember {...base} onCopy={onCopy} />);
     fireEvent.click(screen.getByRole("button", { name: "Copy" }));
     expect(onCopy).toHaveBeenCalledWith(link);
+  });
+
+  it("writes the invite link to the clipboard without requiring onCopy", async () => {
+    const writeText = vi.fn(async () => undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    render(<InviteMember {...base} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Copy" }));
+
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(link));
   });
 
   it("shows the offline message and inline error", () => {

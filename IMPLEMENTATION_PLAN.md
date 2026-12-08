@@ -1061,47 +1061,47 @@ The same ID may be used at two levels when both prove the same criterion.
 
 ## 15. Acceptance test checklist
 
-- [ ] Sign up works; 18+ gate and password rules enforced (T-US1-1, T-AUTH-1).
-- [ ] Log in works; wrong credentials and unverified email show exact messages (T-US2-1, T-S3-1).
-- [ ] Log out clears session and redirects to S1 (T-US3-1).
-- [ ] Google OAuth sign-up and log-in work; age and privacy consent still enforced (T-AUTH-2).
-- [ ] Platform Admin flag is DB-only and cannot be self-assigned (T-SEC-2b, T-SEC-21a/b).
-- [ ] Organizer and Member roles are enforced in RLS, not only in UI (T-SEC-…b).
-- [ ] Create stokvel works; creator becomes organizer (T-US4-1).
-- [ ] Invite link generated; WhatsApp share and copy work; expires after 7 days or on use (T-US5-1, T-BR6-1).
-- [ ] Member joins via valid invite and sees the group (T-US6-1).
-- [ ] Record contribution works; ledger and member statement correct (T-US7-1, T-US8-1).
-- [ ] Duplicate contribution for same period blocked with exact message (T-EDGE-1).
-- [ ] Rotation order set; default is join order (T-US9-1, T-BR11-1).
-- [ ] Schedule payout and mark paid work; `paid_at` and audit row recorded (T-US10-1, T-US10-2).
-- [ ] Removing member with unpaid payout blocked (T-BR7-1).
-- [ ] Audit log read-only; tamper attempt blocked in DB (T-BR8-1, T-EDGE-2).
-- [ ] Raise dispute works; only group members can raise (T-US12-1, T-BR3-1).
-- [ ] Resolve dispute works; only organizer can resolve (T-US13-1, T-BR10-1).
-- [ ] All five in-app notifications show exact PRD 4.5 text (T-NOTIF-1).
-- [ ] PDF/CSV export of contributions + payouts works (T-US14-1).
-- [ ] All screens S1–S13 and modals M1–M7 implement every state in §7.3.
-- [ ] Design tokens match PRD §9; screens match Stitch designs.
-- [ ] Responsive desktop-first web app at 320/768/1024/1440: sidebar ≥1024, rail 768–1023, bottom nav <768 (T-NFR-3).
-- [ ] WCAG AA contrast, ≥44px targets, labels, body ≥14px, reduced motion (T-NFR-1–2).
-- [ ] Every table has RLS enabled (T-DB-6).
-- [ ] CI runs lint, typecheck, tests and build on every PR.
-- [ ] Must features work end to end on the live link with real hosted data.
+- [x] Sign up works; 18+ gate and password rules enforced (T-US1-1, T-AUTH-1).
+- [x] Log in works; wrong credentials and unverified email show exact messages (T-US2-1, T-S3-1).
+- [x] Log out clears session and redirects to S1 (T-US3-1).
+- [x] Google OAuth sign-up and log-in work; age and privacy consent still enforced (T-AUTH-2).
+- [x] Platform Admin flag is DB-only and cannot be self-assigned (T-SEC-2b, T-SEC-21a/b).
+- [x] Organizer and Member roles are enforced in RLS, not only in UI (T-SEC-…b).
+- [x] Create stokvel works; creator becomes organizer (T-US4-1).
+- [x] Invite link generated; WhatsApp share and copy work; expires after 7 days or on use (T-US5-1, T-BR6-1).
+- [x] Member joins via valid invite and sees the group (T-US6-1).
+- [x] Record contribution works; ledger and member statement correct (T-US7-1, T-US8-1).
+- [x] Duplicate contribution for same period blocked with exact message (T-EDGE-1).
+- [x] Rotation order set; default is join order (T-US9-1, T-BR11-1).
+- [x] Schedule payout and mark paid work; `paid_at` and audit row recorded (T-US10-1, T-US10-2).
+- [x] Removing member with unpaid payout blocked (T-BR7-1).
+- [x] Audit log read-only; tamper attempt blocked in DB (T-BR8-1, T-EDGE-2).
+- [x] Raise dispute works; only group members can raise (T-US12-1, T-BR3-1).
+- [x] Resolve dispute works; only organizer can resolve (T-US13-1, T-BR10-1).
+- [x] All five in-app notifications show exact PRD 4.5 text (T-NOTIF-1).
+- [x] PDF/CSV export of contributions + payouts works (T-US14-1).
+- [ ] All screens S1–S13 and modals M1–M7 implement every state in §7.3. Normal-state rendering + M1–M7 responsive checks passed; every state not independently checked.
+- [ ] Design tokens match PRD §9; screens match Stitch designs. Token mapping exists; no full pixel diff performed.
+- [x] Responsive desktop-first web app at 320/768/1024/1440: sidebar ≥1024, rail 768–1023, bottom nav <768 (T-NFR-3).
+- [ ] WCAG AA contrast, ≥44px targets, labels, body ≥14px, reduced motion (T-NFR-1–2). Body ≥14px + reduced motion pass; axe + target scans found remaining contrast, ARIA, name, and target-size issues. See [`docs/verification/2026-12-08-pre-loom-checks.md`](docs/verification/2026-12-08-pre-loom-checks.md).
+- [x] Every table has RLS enabled (T-DB-6).
+- [x] CI runs lint, typecheck, tests and build on every PR.
+- [ ] Must features work end to end on the live link with real hosted data. Live public + request-payload checks + Google OAuth + human verification; no disposable production account credentials used by agent.
 
 ---
 
 ## 16. Final release checklist
 
-- [ ] Hosted Supabase project created; all migrations applied; seed data loaded.
-- [ ] `.env.local` values set locally; `.env*` ignored; no secrets in Git (T-NFR-4).
-- [ ] Vercel deployed; live URL in README and `docs/CHECKIN_SUBMISSION.md`.
-- [ ] Test logins documented in README (from `SEED_TEST_PASSWORD`).
-- [ ] Desktop-width responsive Stitch exports (or the project link) present in `docs/designs/`; no PWA/offline assets.
-- [ ] Logo kit present at `docs/brand/kit/`; wordmark outlined to paths before final delivery (PRD 9.5).
-- [ ] Full check passes on clean install (T-REL-1).
-- [ ] All sections of `docs/CHECKIN_SUBMISSION.md` completed for final submission.
-- [ ] Loom link recorded (final submission field) — later.
-- [ ] Portfolio site deferred; not part of this release.
+- [x] Hosted Supabase project created; all migrations applied; local-only seed verified; production seed not applied (migration `0005` remains local-only).
+- [x] `.env.local` values set locally; `.env*` ignored; no secrets in Git (T-NFR-4).
+- [x] Vercel deployed; live URL in README and `docs/CHECKIN_SUBMISSION.md`.
+- [x] Test logins documented in README (local `SEED_TEST_PASSWORD`; no shared production logins).
+- [x] Desktop-width responsive Stitch exports (or the project link) present in `docs/designs/`; no PWA/offline assets.
+- [ ] Logo kit present at `docs/brand/kit/`; wordmark outlined to paths before final delivery (PRD 9.5). Kit present, but `wordmark.svg`, `lockup-*.svg`, and `docs/brand/kit/exports/*lockup*` still contain live `<text>`.
+- [x] Full check passes on clean install (T-REL-1).
+- [x] All sections of `docs/CHECKIN_SUBMISSION.md` completed for final submission except the Loom link.
+- [ ] Loom link recorded (final submission field) — excluded pending separate recording.
+- [x] Portfolio site completed; published separately. Live + repo links verified.
 
 ---
 
@@ -1131,6 +1131,7 @@ The same ID may be used at two levels when both prove the same criterion.
 | 2026-12-04 | fix | Bug fix — bell deduplication + TopBar migration: moved functional NotificationsBell from AppNav (3 mounts) to shared TopBar (1 mount); MESSAGES.timeAgoMinutes/Hours/Days replace inline strings; loadFailed prop surfaces MESSAGES.couldNotLoad when fetch fails; inert Bell icon in TopBar replaced with live component | lint OK, typecheck OK, unit 147/147 (+2), pgTAP 119/119, integration 31 passed/10 auth-timeout/20 skipped (env), build OK (main workspace) | PR #75, `78345b4` |
 | 2026-12-05 | fix | Unified header: deleted layout's standalone TopBar; created TopBarActions cluster (search + bell + avatar); all 9 screens + ProfileSettings get one header row; 5 client pages converted to RSC wrappers for server-derived identity; MyStokvels search functional (filters cards, totalAssets filtered, noSearchResults empty state); StokvelHome/StokvelSettings header in all states; dead onSwitchAccount prop removed | lint OK, typecheck OK, unit 150/150, pgTAP 119/119, integration 61/61, build OK | PR #76, `1c6eec1` |
 | 2026-12-08 | fix | Responsive overflow fixes for Ledger/Payouts/Audit; 320 / 768 / 1024 / 1440 Playwright coverage; confirmation + password-reset `emailRedirectTo` / `redirectTo` for `/auth/callback`; stale pgTAP fixture; docs cleanup | `npm run check` 152 + 119 + 61 + build pass; E2E 56/56; `git diff --check` | [PR #77](https://github.com/ThamiSithole/stokvelos/pull/77) |
+| 2026-12-08 | verify/docs | Checked Section 15/16 except Loom; verified responsive M1–M7 + screens; live Google OAuth + auth redirect payloads + viewport + portfolio; fixed M5 copy + S1 logout; recorded evidence + remaining a11y/branding/state gaps; docs updated | `npm run check` 154 + 119 + 61 + build pass; E2E full run 55/56 + retry; separate clean 56/56 (PR #77); findings in `docs/verification/2026-12-08-pre-loom-checks.md` | `verify/docs-invite-copy` (PR pending) |
 | — | 7 | Not started | — | — |
 
 ---

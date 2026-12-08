@@ -36,8 +36,24 @@ export function InviteMember({
 
   const whatsappHref = `https://wa.me/?text=${encodeURIComponent(link)}`;
 
-  function handleCopy() {
-    onCopy?.(link);
+  async function handleCopy() {
+    let copySucceeded = false;
+
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(link);
+        copySucceeded = true;
+      } catch {
+        copySucceeded = false;
+      }
+    }
+
+    if (onCopy) {
+      onCopy(link);
+      copySucceeded = true;
+    }
+
+    if (!copySucceeded) return;
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   }
@@ -120,7 +136,7 @@ export function InviteMember({
             />
             <button
               type="button"
-              onClick={handleCopy}
+              onClick={() => void handleCopy()}
               className="ml-2 text-gray-500 hover:text-[#1b5e20]"
               aria-label="Copy Link"
             >
@@ -163,7 +179,7 @@ export function InviteMember({
           <Button
             variant="secondary"
             loading={loading}
-            onClick={handleCopy}
+            onClick={() => void handleCopy()}
             className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl border border-gray-200 bg-gray-50 text-xs font-bold text-[#1a1a1a] shadow-xs hover:bg-gray-100"
           >
             <Copy size={16} />
