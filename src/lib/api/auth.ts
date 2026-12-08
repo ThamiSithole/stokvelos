@@ -8,6 +8,7 @@ type SignUpInput = Consent & {
   email: string;
   password: string;
   fullName?: string;
+  redirectTo?: string;
 };
 
 function consentMissing(input: Consent): boolean {
@@ -27,6 +28,7 @@ export async function signUp(
     password: input.password,
     options: {
       data: { full_name: input.fullName?.trim() || null },
+      ...(input.redirectTo ? { emailRedirectTo: input.redirectTo } : {}),
     },
   });
 
@@ -77,8 +79,12 @@ export async function signOut(client: SupabaseClient): Promise<Result<void>> {
 export async function requestPasswordReset(
   client: SupabaseClient,
   email: string,
+  redirectTo?: string,
 ): Promise<Result<void>> {
-  await client.auth.resetPasswordForEmail(email.trim());
+  await client.auth.resetPasswordForEmail(
+    email.trim(),
+    redirectTo ? { redirectTo } : undefined,
+  );
   return ok(undefined);
 }
 

@@ -46,7 +46,11 @@ function LogInContent() {
         if (!result.ok) setError(result.message);
       }}
       onReset={async (email) => {
-        await requestPasswordReset(createClient(), email);
+        await requestPasswordReset(
+          createClient(),
+          email,
+          `${window.location.origin}/auth/callback`,
+        );
       }}
       onSubmit={async (values) => {
         setError(undefined);

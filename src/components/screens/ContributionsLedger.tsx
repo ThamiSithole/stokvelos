@@ -132,21 +132,21 @@ export function ContributionsLedger({
   return (
     <div className="flex flex-1 flex-col">
       {/* Header bar */}
-      <header className="flex items-center justify-between border-b border-border bg-surface px-6 py-4">
-        <div className="flex items-center gap-3">
+      <header className="flex flex-col gap-3 border-b border-border bg-surface px-4 py-4 md:flex-row md:items-center md:justify-between md:px-6">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
           <Link
             href={`/stokvels/${stokvelId}`}
-            className="flex items-center gap-1 text-sm text-text-secondary hover:text-text transition-colors"
+            className="flex shrink-0 items-center gap-1 text-sm text-text-secondary hover:text-text transition-colors"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             Back to Overview
           </Link>
-          <div className="flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2 rounded-full border border-border bg-surface px-3 py-1">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
               S
             </span>
             {stokvelName && (
-              <span className="text-sm font-semibold text-text">
+              <span className="min-w-0 truncate text-sm font-semibold text-text">
                 {stokvelName}
               </span>
             )}
@@ -157,7 +157,7 @@ export function ContributionsLedger({
             )}
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2 md:justify-end">
           {exportData && (
             <ExportButton exportData={exportData} isOrganizer={isOrganizer} />
           )}
@@ -165,7 +165,7 @@ export function ContributionsLedger({
             <button
               type="button"
               onClick={() => setShowModal(true)}
-              className="flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary/90 transition-colors"
+              className="flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary/90 transition-colors"
             >
               + <span>Record Contribution</span>
             </button>
