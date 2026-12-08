@@ -15,7 +15,8 @@ Scope: verify every outstanding checklist item except the Loom link, then record
 - Live confirmation + password-reset requests contain `redirect_to=https://stokvelos-mu.vercel.app/auth/callback`; requests were intercepted, no test email was sent by the verification script.
 - Live Google OAuth reaches `accounts.google.com`, provider `google`, return URL `https://stokvelos-mu.vercel.app/auth/callback?...`; no `Unsupported provider`.
 - Google age + privacy consent gates in code and component tests.
-- CI lint/typecheck/unit/build + Vercel production deploy on merged PR #77; current changes require a follow-up PR check.
+- CI lint/typecheck/unit/build + Vercel production deploy on merged PR #77.
+- Follow-up PR #78 CI lint/typecheck/unit/build passed.
 - Production live link + portfolio repo/live links return HTTP 200.
 - Source feature checklist evidence for stokvels, invites, contributions, payouts, audit/disputes, notifications, export, RLS, roles, permissions.
 - `.env*` ignored; no secrets in Git; secrets test; `.env.example` tracked without real values.
