@@ -101,7 +101,7 @@ Work after 15:30 Wednesday won't be counted.
 
 ## Pre-Loom verification (8 Dec 2026)
 
-All checkable check-in and release items were verified; **only the Loom link is intentionally excluded**. Findings, evidence, and remaining accessibility/branding/product-state gaps are recorded in [`docs/verification/2026-12-08-pre-loom-checks.md`](verification/2026-12-08-pre-loom-checks.md).
+All checkable check-in and release items were verified; **only the Loom link is intentionally excluded**. Verification evidence is recorded in [`docs/verification/2026-12-08-pre-loom-checks.md`](verification/2026-12-08-pre-loom-checks.md).
 
 ---
 

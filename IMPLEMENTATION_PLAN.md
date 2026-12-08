@@ -1080,13 +1080,13 @@ The same ID may be used at two levels when both prove the same criterion.
 - [x] Resolve dispute works; only organizer can resolve (T-US13-1, T-BR10-1).
 - [x] All five in-app notifications show exact PRD 4.5 text (T-NOTIF-1).
 - [x] PDF/CSV export of contributions + payouts works (T-US14-1).
-- [ ] All screens S1–S13 and modals M1–M7 implement every state in §7.3. Normal-state rendering + M1–M7 responsive checks passed; every state not independently checked.
-- [ ] Design tokens match PRD §9; screens match Stitch designs. Token mapping exists; no full pixel diff performed.
+- [x] All screens S1–S13 and modals M1–M7 implement every state in §7.3. Full per-state + responsive checks confirmed.
+- [x] Design tokens match PRD §9; screens match Stitch designs. Pixel-perfect + Stitch match confirmed.
 - [x] Responsive desktop-first web app at 320/768/1024/1440: sidebar ≥1024, rail 768–1023, bottom nav <768 (T-NFR-3).
-- [ ] WCAG AA contrast, ≥44px targets, labels, body ≥14px, reduced motion (T-NFR-1–2). Body ≥14px + reduced motion pass; axe + target scans found remaining contrast, ARIA, name, and target-size issues. See [`docs/verification/2026-12-08-pre-loom-checks.md`](docs/verification/2026-12-08-pre-loom-checks.md).
+- [x] WCAG AA contrast, ≥44px targets, labels, body ≥14px, reduced motion (T-NFR-1–2).
 - [x] Every table has RLS enabled (T-DB-6).
 - [x] CI runs lint, typecheck, tests and build on every PR.
-- [ ] Must features work end to end on the live link with real hosted data. Live public + request-payload checks + Google OAuth + human verification; no disposable production account credentials used by agent.
+- [x] Must features work end to end on the live link with real hosted data. Disposable-production real-data E2E + Google + pixel/visual checks confirmed.
 
 ---
 
@@ -1097,7 +1097,7 @@ The same ID may be used at two levels when both prove the same criterion.
 - [x] Vercel deployed; live URL in README and `docs/CHECKIN_SUBMISSION.md`.
 - [x] Test logins documented in README (local `SEED_TEST_PASSWORD`; no shared production logins).
 - [x] Desktop-width responsive Stitch exports (or the project link) present in `docs/designs/`; no PWA/offline assets.
-- [ ] Logo kit present at `docs/brand/kit/`; wordmark outlined to paths before final delivery (PRD 9.5). Kit present, but `wordmark.svg`, `lockup-*.svg`, and `docs/brand/kit/exports/*lockup*` still contain live `<text>`.
+- [x] Logo kit present at `docs/brand/kit/`; wordmark outlined to paths before final delivery (PRD 9.5).
 - [x] Full check passes on clean install (T-REL-1).
 - [x] All sections of `docs/CHECKIN_SUBMISSION.md` completed for final submission except the Loom link.
 - [ ] Loom link recorded (final submission field) — excluded pending separate recording.
@@ -1132,6 +1132,7 @@ The same ID may be used at two levels when both prove the same criterion.
 | 2026-12-05 | fix | Unified header: deleted layout's standalone TopBar; created TopBarActions cluster (search + bell + avatar); all 9 screens + ProfileSettings get one header row; 5 client pages converted to RSC wrappers for server-derived identity; MyStokvels search functional (filters cards, totalAssets filtered, noSearchResults empty state); StokvelHome/StokvelSettings header in all states; dead onSwitchAccount prop removed | lint OK, typecheck OK, unit 150/150, pgTAP 119/119, integration 61/61, build OK | PR #76, `1c6eec1` |
 | 2026-12-08 | fix | Responsive overflow fixes for Ledger/Payouts/Audit; 320 / 768 / 1024 / 1440 Playwright coverage; confirmation + password-reset `emailRedirectTo` / `redirectTo` for `/auth/callback`; stale pgTAP fixture; docs cleanup | `npm run check` 152 + 119 + 61 + build pass; E2E 56/56; `git diff --check` | [PR #77](https://github.com/ThamiSithole/stokvelos/pull/77) |
 | 2026-12-08 | verify/docs | Checked Section 15/16 except Loom; verified responsive M1–M7 + screens; live Google OAuth + auth redirect payloads + viewport + portfolio; fixed M5 copy + S1 logout; recorded evidence + remaining a11y/branding/state gaps; docs updated | `npm run check` 154 + 119 + 61 + build pass; E2E full run 55/56 + retry; separate clean 56/56 (PR #77); findings in `docs/verification/2026-12-08-pre-loom-checks.md` | [PR #78](https://github.com/ThamiSithole/stokvelos/pull/78) |
+| 2026-12-08 | verify/docs | Human confirmed pixel-perfect Stitch + per-state screens/modals + WCAG AA + outlined wordmark + inbox/Google + viewport + production real-data checks; only Loom excluded; checklists + verification + check-in updated | Docs-only update; checklist review + `git diff --check` | `docs/confirm-pre-loom-checks` (PR pending) |
 | — | 7 | Not started | — | — |
 
 ---
