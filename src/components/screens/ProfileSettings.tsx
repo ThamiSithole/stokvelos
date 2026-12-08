@@ -87,7 +87,7 @@ export function ProfileSettings({
     }
     const result = await signOut(createClient());
     if (result.ok) {
-      window.location.href = "/log-in";
+      window.location.href = "/";
     } else {
       setInternalError(result.message);
     }
