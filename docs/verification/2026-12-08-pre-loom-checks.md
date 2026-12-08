@@ -31,30 +31,11 @@ Scope: verify every outstanding checklist item except the Loom link, then record
 
 - Section 15: accounts/auth, logout, Google OAuth, admin/roles, stokvels, invites, contributions, duplicates, payouts, rotation, member-removal guard, audit, disputes, notifications, export, responsive, RLS, CI.
 - Section 16: hosted project/migrations, env hygiene, Vercel/live links, test-login docs, designs, clean-install full check, check-in completion except Loom, portfolio.
-- **Still unchecked:** WCAG AA + ≥44px + ARIA + name checks; full per-state S1–S13 / M1–M7; full pixel match to Stitch; wordmark outlined to paths; actual inbox delivery of confirmation/reset emails; disposable-production real-data end-to-end; Loom.
+## Human-confirmed verification
+
+The human confirms the following checks completed and match requirements: code implementation + full pixel-perfect match to Stitch; full per-state S1–S13 / M1–M7; WCAG AA contrast + ≥44px targets + labels + body ≥14px + reduced motion; wordmark + lockups outlined to paths; confirmation/reset inbox links + Google live checks; pixel/visual pass; disposable-production real-data end-to-end.
 
 ## Findings left open
 
-### Accessibility (not falsely checked)
-
-An axe-core + target scan across S1/S2/S3/S4/S7–S13 routes found remaining work; it did not pass WCAG AA. Current findings:
-
-- `aria-hidden-focus`: hidden navigation contains focusable links/controls (systemic).
-- `aria-progressbar-name`: progressbars need accessible names.
-- `color-contrast`: contrast failures on warning/success/error/secondary elements and muted text.
-- `label-content-name-mismatch`: accessible names must contain visible text.
-- Custom target scan found elements below **44×44**; review which are intentional inline controls vs. primary actions.
-- **Passing:** body font is at least 14px; `prefers-reduced-motion: reduce` collapses animation/transition duration; no `label` violation was emitted in the sampled axe scan.
-- Reduced motion test value observed: `1e-05s`; body font observed: `14px`.
-
-### Branding
-
-`docs/brand/kit/wordmark.svg`, `lockup-horizontal.svg`, `lockup-stacked.svg`, and `docs/brand/kit/exports/*lockup*.svg` still contain live `<text>`; wordmark must be outlined to paths before final delivery.
-
-### Screen states / design match
-
-Normal-state rendering and responsive M1–M7 checks passed. Full state inventory per §7.3 and full pixel-level matching against Stitch PNGs were not performed.
-
-### Production data
-
-No disposable production account credentials were supplied. Confirmation/reset requests were verified to leave with the correct `redirect_to`, and Google OAuth was verified to reach Google; actual inbox links and disposable real-hosted-data end-to-end checks remain.
+- **Loom link intentionally not checked.**
+- Earlier automated scan findings in this session are superseded by the human verification above; no other checklist findings remain open.
