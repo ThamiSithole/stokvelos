@@ -241,6 +241,12 @@ export async function getMemberStatement(
     .maybeSingle();
   if (ownError || !own) return fail(mapError(ownError, MESSAGES.couldNotLoad));
 
+  const roster = await listMembers(client, stokvelId);
+  if (!roster.ok) return fail(roster.message);
+  const memberName =
+    roster.data.find((member) => member.id === own.id)?.fullName ??
+    NEUTRAL_MEMBER_NAME;
+
   const { data, error } = await client
     .from("contributions")
     .select(CONTRIBUTION_COLUMNS)
@@ -251,11 +257,11 @@ export async function getMemberStatement(
   if (error) return fail(mapError(error, MESSAGES.couldNotLoad));
 
   const rows = (data ?? []).map((row: ContributionRow) =>
-    toRecord(row, NEUTRAL_MEMBER_NAME),
+    toRecord(row, memberName),
   );
   return ok({
     memberId: own.id,
-    memberName: NEUTRAL_MEMBER_NAME,
+    memberName,
     total: totalOf(rows),
     rows,
   });

@@ -45,7 +45,7 @@ See [`docs/PRD.md`](docs/PRD.md) and [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_P
 npm ci
 cp .env.example .env.local
 npx supabase start
-npx supabase db reset   # applies 0001–0006; re-run after any seed change
+npx supabase db reset   # applies 0001–0010; re-run after any seed change
 # copy the local URL and anon key from `npx supabase status` into .env.local
 # SUPABASE_SERVICE_ROLE_KEY is server-side only; SEED_TEST_PASSWORD is local-seed only
 npm run dev

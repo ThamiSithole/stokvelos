@@ -183,11 +183,32 @@ export async function listMembers(
 ): Promise<Result<Member[]>> {
   const { data, error } = await client
     .from("stokvel_members")
-    .select("id, user_id, role, status, joined_at, profiles(full_name)")
+    .select("id, user_id, role, status, joined_at")
     .eq("stokvel_id", stokvelId)
     .order("joined_at", { ascending: true });
   if (error) return fail(mapError(error, MESSAGES.couldNotLoad));
-  return ok((data ?? []).map((row) => toMember(row as Parameters<typeof toMember>[0])));
+
+  type MemberRowWithoutProfile = Omit<Parameters<typeof toMember>[0], "profiles">;
+  const roster = (data ?? []) as MemberRowWithoutProfile[];
+
+  const { data: nameData, error: nameError } = await client.rpc("list_member_names", {
+    p_stokvel_id: stokvelId,
+  });
+  if (nameError) return fail(mapError(nameError, MESSAGES.couldNotLoad));
+
+  const nameRows = (nameData ?? []) as { member_id: string; full_name: string | null }[];
+  const names = new Map(nameRows.map((row) => [row.member_id, row.full_name]));
+
+  return ok(
+    roster.map((row) =>
+      toMember({
+        ...row,
+        profiles: names.has(row.id)
+          ? { full_name: names.get(row.id) ?? null }
+          : null,
+      }),
+    ),
+  );
 }
 
 /** OP14 — BR7 is enforced by the DB trigger, which raises the exact copy. */
