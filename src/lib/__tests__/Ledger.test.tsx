@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
 import { ContributionsLedger } from "@/components/screens/ContributionsLedger";
 import type { LedgerData } from "@/lib/api/contributions";
 
@@ -9,6 +9,17 @@ vi.mock("@/lib/api/notifications", () => ({
 }));
 vi.mock("@/lib/supabase/client", () => ({
   createClient: vi.fn(() => ({})),
+}));
+
+const routerRefreshMock = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: routerRefreshMock }),
+}));
+
+const recordContributionMock = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/api/contributions", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api/contributions")>()),
+  recordContribution: recordContributionMock,
 }));
 
 
@@ -94,5 +105,34 @@ describe("T-S8-1 ContributionsLedger (S8)", () => {
     );
     const status = screen.getByRole("status");
     expect(status).toHaveTextContent("Contribution recorded.");
+  });
+
+  it("opens M1 on load for organizers when Record Deposit requested it", () => {
+    render(
+      <ContributionsLedger
+        {...baseProps}
+        isOrganizer
+        openRecordContributionOnLoad
+      />,
+    );
+
+    expect(screen.getByRole("dialog", { name: "Record Contribution" })).toBeInTheDocument();
+  });
+
+  it("does not open M1 on load for non-organizers", () => {
+    render(<ContributionsLedger {...baseProps} openRecordContributionOnLoad />);
+
+    expect(screen.queryByRole("dialog", { name: "Record Contribution" })).not.toBeInTheDocument();
+  });
+
+  it("refreshes the server ledger after recording a contribution", async () => {
+    recordContributionMock.mockResolvedValueOnce({ ok: true, data: { id: "c2" } });
+    render(<ContributionsLedger {...baseProps} isOrganizer openRecordContributionOnLoad />);
+
+    const dialog = screen.getByRole("dialog", { name: "Record Contribution" });
+    fireEvent.click(within(dialog).getByRole("button", { name: /Record Contribution/i }));
+
+    await waitFor(() => expect(recordContributionMock).toHaveBeenCalled());
+    await waitFor(() => expect(routerRefreshMock).toHaveBeenCalled());
   });
 });

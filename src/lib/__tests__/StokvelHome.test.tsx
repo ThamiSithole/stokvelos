@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { StokvelHome } from "@/components/screens/StokvelHome";
 import { MESSAGES } from "@/lib/messages";
 
@@ -9,6 +9,13 @@ vi.mock("@/lib/api/notifications", () => ({
 }));
 vi.mock("@/lib/supabase/client", () => ({
   createClient: vi.fn(() => ({})),
+}));
+
+const createInviteMock = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/api/invites", () => ({ createInvite: createInviteMock }));
+vi.mock("@/components/modals/InviteMember", () => ({
+  InviteMember: ({ open, link }: { open: boolean; link: string }) =>
+    open ? <div role="dialog">Invite link {link}</div> : null,
 }));
 
 const baseProps = {
@@ -96,5 +103,53 @@ describe("T-S7-1 StokvelHome (S7)", () => {
     expect(screen.queryByText("ND")).toBeNull();
     const bell = screen.getByRole("button", { name: MESSAGES.notificationsTitle });
     expect(bell).toHaveAttribute("aria-controls", "notifications-panel");
+  });
+
+  it("Record Deposit links organizer into M1 on the contributions ledger", () => {
+    render(<StokvelHome {...baseProps} isOrganizer />);
+
+    expect(screen.getByRole("link", { name: "Record Deposit" })).toHaveAttribute(
+      "href",
+      `/stokvels/${baseProps.stokvelId}/ledger?record=1`,
+    );
+  });
+
+  it("Share Link creates an invite and opens M5 with share/copy actions", async () => {
+    createInviteMock.mockReset();
+    createInviteMock.mockResolvedValueOnce({
+      ok: true,
+      data: { link: "http://localhost:3000/join/token-123" },
+    });
+    render(<StokvelHome {...baseProps} isOrganizer />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Share Link" }));
+
+    expect(createInviteMock).toHaveBeenCalledWith(expect.anything(), {
+      stokvelId: baseProps.stokvelId,
+      origin: window.location.origin,
+    });
+    await waitFor(() =>
+      expect(screen.getByRole("dialog")).toHaveTextContent(
+        "Invite link http://localhost:3000/join/token-123",
+      ),
+    );
+  });
+
+  it("Share Link surfaces invite creation errors without fabricating a link", async () => {
+    createInviteMock.mockReset();
+    createInviteMock.mockResolvedValueOnce({ ok: false, message: MESSAGES.couldNotSave });
+    render(<StokvelHome {...baseProps} isOrganizer />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Share Link" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(MESSAGES.couldNotSave);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("Share Link and Record Deposit are organizer-only quick actions", () => {
+    render(<StokvelHome {...baseProps} isOrganizer={false} />);
+
+    expect(screen.queryByRole("button", { name: "Share Link" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Record Deposit" })).not.toBeInTheDocument();
   });
 });

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -15,6 +16,9 @@ import {
 } from "lucide-react";
 import { Banner } from "@/components/Banner";
 import { Spinner } from "@/components/Spinner";
+import { InviteMember } from "@/components/modals/InviteMember";
+import { createInvite } from "@/lib/api/invites";
+import { createClient } from "@/lib/supabase/client";
 import { TopBarActions } from "@/components/TopBarActions";
 import { MESSAGES } from "@/lib/messages";
 
@@ -50,6 +54,30 @@ export function StokvelHome({
   const reserveAmount = Math.round(vaultTotal * 0.4);
   const freq = frequency === "weekly" ? "weekly" : frequency === "bi-weekly" ? "bi-weekly" : "monthly";
 
+  const [inviteOpen, setInviteOpen] = useState(false);
+  const [inviteLink, setInviteLink] = useState("");
+  const [inviteLoading, setInviteLoading] = useState(false);
+  const [inviteError, setInviteError] = useState<string>();
+
+  async function handleShareLink() {
+    if (!isOrganizer || inviteLoading) return;
+    setInviteLoading(true);
+    setInviteError(undefined);
+
+    const result = await createInvite(createClient(), {
+      stokvelId,
+      origin: window.location.origin,
+    });
+
+    setInviteLoading(false);
+    if (!result.ok) {
+      setInviteError(result.message);
+      return;
+    }
+    setInviteLink(result.data.link);
+    setInviteOpen(true);
+  }
+
   return (
     <div className="flex flex-1 flex-col">
       {/* Unified header row: breadcrumb left, shared cluster right.
@@ -83,6 +111,7 @@ export function StokvelHome({
         </div>
       ) : (
       <main className="flex-1 space-y-6 p-6">
+        {inviteError && <Banner variant="error">{inviteError}</Banner>}
         {/* Page heading */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -98,20 +127,24 @@ export function StokvelHome({
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              className="flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-text shadow-sm hover:bg-surface/80 transition-colors"
-            >
-              <Share2 size={14} aria-hidden="true" />
-              Share Link
-            </button>
             {isOrganizer && (
-              <button
-                type="button"
-                className="flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary/90 transition-colors"
-              >
-                Record Deposit
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => void handleShareLink()}
+                  disabled={inviteLoading}
+                  className="flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-text shadow-sm hover:bg-surface/80 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <Share2 size={14} aria-hidden="true" />
+                  Share Link
+                </button>
+                <Link
+                  href={`/stokvels/${stokvelId}/ledger?record=1`}
+                  className="flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary/90 transition-colors"
+                >
+                  Record Deposit
+                </Link>
+              </>
             )}
           </div>
         </div>
@@ -520,6 +553,12 @@ export function StokvelHome({
         </div>
       </main>
       )}
+      <InviteMember
+        open={inviteOpen}
+        link={inviteLink}
+        clubName={stokvelName}
+        onClose={() => setInviteOpen(false)}
+      />
     </div>
   );
 }
