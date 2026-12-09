@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Search, ArrowLeft } from "lucide-react";
 import { Banner } from "@/components/Banner";
 import { EmptyState } from "@/components/EmptyState";
@@ -36,6 +37,7 @@ export function ContributionsLedger({
   onRecorded,
   userInitials,
   userName,
+  openRecordContributionOnLoad = false,
 }: {
   stokvelId: string;
   stokvelName?: string;
@@ -51,7 +53,9 @@ export function ContributionsLedger({
   onRecorded?: () => void;
   userInitials?: string;
   userName?: string;
+  openRecordContributionOnLoad?: boolean;
 }) {
+  const router = useRouter();
   const { rows, periods, members, totals } = ledger;
 
   const currentPeriod = periods.length > 0 ? periods[periods.length - 1] : "";
@@ -64,7 +68,7 @@ export function ContributionsLedger({
   const [memberFilter, setMemberFilter] = useState("");
   const [page, setPage] = useState(1);
 
-  const [showModal, setShowModal] = useState(false);
+  const [showModal, setShowModal] = useState(openRecordContributionOnLoad);
   const [modalLoading, setModalLoading] = useState(false);
   const [modalError, setModalError] = useState<string | undefined>();
   const [bannerSuccess, setBannerSuccess] = useState<string | undefined>(
@@ -125,7 +129,8 @@ export function ContributionsLedger({
       setShowModal(false);
       setModalError(undefined);
       setBannerSuccess(MESSAGES.contributionRecorded);
-      onRecorded?.();
+      if (onRecorded) onRecorded();
+      else router.refresh();
     }
   }
 
@@ -505,7 +510,7 @@ export function ContributionsLedger({
 
       {/* Record Contribution modal */}
       <RecordContribution
-        open={showModal}
+        open={showModal && isOrganizer}
         stokvelId={stokvelId}
         stokvelName={stokvelName}
         members={members.map((m, i) => ({ ...m, slot: i + 1 }))}

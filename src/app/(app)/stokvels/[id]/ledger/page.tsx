@@ -9,10 +9,16 @@ import { deriveUserDisplay } from "@/lib/user-display";
 
 export default async function LedgerPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ record?: string | string[] }>;
 }) {
   const { id } = await params;
+  const query = await searchParams;
+  const openRecordContribution =
+    query.record === "1" ||
+    (Array.isArray(query.record) && query.record.includes("1"));
   const supabase = await createClient();
 
   const {
@@ -92,6 +98,7 @@ export default async function LedgerPage({
       userInitials={userInitials}
       userName={userName}
       error={ledgerResult.ok ? undefined : MESSAGES.couldNotLoad}
+      openRecordContributionOnLoad={openRecordContribution}
     />
   );
 }
