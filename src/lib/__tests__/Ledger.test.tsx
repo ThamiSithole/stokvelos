@@ -48,6 +48,56 @@ const baseProps = {
   ledger: ledgerData,
 };
 
+function renderMemberLedger(memberNames: string[], periods = ["2026-01"]) {
+  const members = memberNames.map((name, index) => ({
+    id: `m${index + 1}`,
+    name,
+  }));
+  const periodLabel = periods[0] ?? "2026-01";
+  const rows = members.map((member, index) => ({
+    id: `c${index + 1}`,
+    stokvelId: baseProps.stokvelId,
+    memberId: member.id,
+    memberName: member.name,
+    amount: 100,
+    periodLabel,
+    note: null,
+    recordedAt: "2026-01-15T10:00:00.000Z",
+  }));
+  const ledger: LedgerData = {
+    rows,
+    totals: { total: rows.reduce((sum, row) => sum + row.amount, 0) },
+    periods,
+    members,
+  };
+
+  render(<ContributionsLedger {...baseProps} ledger={ledger} />);
+}
+
+function typeMemberFilter(value: string) {
+  fireEvent.change(screen.getByPlaceholderText("Filter by member"), {
+    target: { value },
+  });
+}
+
+function renderedMemberNames(): string[] {
+  const table = screen.getByRole("table");
+  const body = table.querySelector("tbody");
+  if (!body) throw new Error("Contributions table body not found");
+
+  return Array.from(body.querySelectorAll("tr")).map((row) => {
+    const name = row.querySelector("td p.font-semibold");
+    return name?.textContent ?? "";
+  });
+}
+
+function renderedTableBody(): HTMLElement {
+  const table = screen.getByRole("table");
+  const body = table.querySelector("tbody");
+  if (!body) throw new Error("Contributions table body not found");
+  return body;
+}
+
 describe("T-S8-1 ContributionsLedger (S8)", () => {
   it("renders heading, reconciled badge, member name, formatted amount, totals row and Record button for organizer", () => {
     render(<ContributionsLedger {...baseProps} isOrganizer />);
@@ -134,5 +184,179 @@ describe("T-S8-1 ContributionsLedger (S8)", () => {
 
     await waitFor(() => expect(recordContributionMock).toHaveBeenCalled());
     await waitFor(() => expect(routerRefreshMock).toHaveBeenCalled());
+  });
+
+  it("shows matching members and removes non-matching members when filtering", () => {
+    renderMemberLedger([
+      "Sipho Nkosi",
+      "Nomsa Dlamini",
+      "Thabo Mokoena",
+    ]);
+
+    typeMemberFilter("Sipho");
+
+    expect(renderedMemberNames()).toEqual(["Sipho Nkosi"]);
+    expect(screen.queryByText("Nomsa Dlamini")).not.toBeInTheDocument();
+    expect(screen.queryByText("Thabo Mokoena")).not.toBeInTheDocument();
+    expect(screen.getByText("Sipho Nkosi")).toBeInTheDocument();
+  });
+
+  it("matches member names case-insensitively", () => {
+    renderMemberLedger([
+      "Sipho Nkosi",
+      "Nomsa Dlamini",
+      "Thabo Mokoena",
+    ]);
+
+    typeMemberFilter("sIpHo");
+
+    expect(renderedMemberNames()).toEqual(["Sipho Nkosi"]);
+    expect(screen.queryByText("Nomsa Dlamini")).not.toBeInTheDocument();
+    expect(screen.queryByText("Thabo Mokoena")).not.toBeInTheDocument();
+  });
+
+  it("renders an empty member result when no members match the filter", () => {
+    renderMemberLedger([
+      "Sipho Nkosi",
+      "Nomsa Dlamini",
+      "Thabo Mokoena",
+    ]);
+
+    typeMemberFilter("No matching member");
+
+    expect(renderedMemberNames()).toEqual([]);
+    expect(screen.queryByText("Sipho Nkosi")).not.toBeInTheDocument();
+    expect(screen.queryByText("Nomsa Dlamini")).not.toBeInTheDocument();
+    expect(screen.queryByText("Thabo Mokoena")).not.toBeInTheDocument();
+    expect(screen.getByText(/Page 1 of 1/)).toBeInTheDocument();
+  });
+
+  it("resets pagination to page 1 when the member filter changes", () => {
+    renderMemberLedger([
+      "Nomsa Dlamini",
+      "Thabo Mokoena",
+      "Lerato Khumalo",
+      "Sibusiso Nkosi",
+      "Zanele Maseko",
+      "Ayanda Ndlovu",
+      "Lindiwe Sithole",
+      "Sipho Nkosi",
+    ]);
+
+    expect(renderedMemberNames()).not.toContain("Sipho Nkosi");
+
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByText(/Page 2 of 2/)).toBeInTheDocument();
+    expect(renderedMemberNames()).toEqual(["Sipho Nkosi"]);
+
+    typeMemberFilter("Sipho");
+
+    expect(screen.getByText(/Page 1 of 1/)).toBeInTheDocument();
+    expect(renderedMemberNames()).toEqual(["Sipho Nkosi"]);
+    expect(screen.queryByText("Nomsa Dlamini")).not.toBeInTheDocument();
+    expect(screen.queryByText("Thabo Mokoena")).not.toBeInTheDocument();
+  });
+
+  it("preserves period rendering and period selection", () => {
+    const periods = ["2026-01", "2026-02"];
+    const members = [
+      { id: "m1", name: "Sipho Nkosi" },
+      { id: "m2", name: "Nomsa Dlamini" },
+      { id: "m3", name: "Thabo Mokoena" },
+    ];
+    const rows = members.flatMap((member, memberIndex) =>
+      periods.map((periodLabel, periodIndex) => ({
+        id: `c${memberIndex + 1}-${periodIndex + 1}`,
+        stokvelId: baseProps.stokvelId,
+        memberId: member.id,
+        memberName: member.name,
+        amount: (memberIndex + periodIndex + 1) * 100,
+        periodLabel,
+        note: null,
+        recordedAt: "2026-01-15T10:00:00.000Z",
+      })),
+    );
+    const ledger: LedgerData = {
+      rows,
+      totals: { total: rows.reduce((sum, row) => sum + row.amount, 0) },
+      periods,
+      members,
+    };
+    render(<ContributionsLedger {...baseProps} ledger={ledger} />);
+
+    expect(screen.getByRole("button", { name: /All Cycles/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /2026-01/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /2026-02/ })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: /2026-01/ })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: /2026-02/ })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: /Cycle Cumulative/ })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /2026-02/ }));
+
+    expect(screen.queryByRole("columnheader", { name: /2026-01/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: /2026-02/ })).toBeInTheDocument();
+    expect(renderedMemberNames()).toEqual([
+      "Sipho Nkosi",
+      "Nomsa Dlamini",
+      "Thabo Mokoena",
+    ]);
+
+    fireEvent.click(screen.getByRole("button", { name: /All Cycles/ }));
+
+    expect(screen.getByRole("columnheader", { name: /2026-01/ })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: /2026-02/ })).toBeInTheDocument();
+  });
+
+  it("keeps existing period cells rendering while a member filter is active", () => {
+    const periods = ["2026-01", "2026-02"];
+    const ledger: LedgerData = {
+      periods,
+      members: [
+        { id: "m1", name: "Sipho Nkosi" },
+        { id: "m2", name: "Nomsa Dlamini" },
+        { id: "m3", name: "Thabo Mokoena" },
+      ],
+      rows: [
+        {
+          id: "c1",
+          stokvelId: baseProps.stokvelId,
+          memberId: "m1",
+          memberName: "Sipho Nkosi",
+          amount: 100,
+          periodLabel: "2026-01",
+          note: null,
+          recordedAt: "2026-01-15T10:00:00.000Z",
+        },
+        {
+          id: "c2",
+          stokvelId: baseProps.stokvelId,
+          memberId: "m1",
+          memberName: "Sipho Nkosi",
+          amount: 200,
+          periodLabel: "2026-02",
+          note: null,
+          recordedAt: "2026-02-15T10:00:00.000Z",
+        },
+        {
+          id: "c3",
+          stokvelId: baseProps.stokvelId,
+          memberId: "m2",
+          memberName: "Nomsa Dlamini",
+          amount: 300,
+          periodLabel: "2026-01",
+          note: null,
+          recordedAt: "2026-01-15T10:00:00.000Z",
+        },
+      ],
+      totals: { total: 600 },
+    };
+    render(<ContributionsLedger {...baseProps} ledger={ledger} />);
+
+    typeMemberFilter("Sipho");
+
+    expect(renderedMemberNames()).toEqual(["Sipho Nkosi"]);
+    expect(within(renderedTableBody()).getByText("R100.00")).toBeInTheDocument();
+    expect(within(renderedTableBody()).getByText("R200.00")).toBeInTheDocument();
+    expect(screen.queryByText("Nomsa Dlamini")).not.toBeInTheDocument();
   });
 });

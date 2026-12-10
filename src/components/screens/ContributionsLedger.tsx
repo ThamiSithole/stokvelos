@@ -75,7 +75,12 @@ export function ContributionsLedger({
     successBannerProp,
   );
 
-  const totalPages = Math.max(1, Math.ceil(members.length / PAGE_SIZE));
+  const filteredMembers = members.filter(
+    (m) =>
+      !memberFilter ||
+      m.name.toLowerCase().includes(memberFilter.toLowerCase()),
+  );
+  const totalPages = Math.max(1, Math.ceil(filteredMembers.length / PAGE_SIZE));
   const displayedPeriods =
     selectedPeriod === "all" ? periods : [selectedPeriod];
 
@@ -93,7 +98,10 @@ export function ContributionsLedger({
       .reduce((sum, r) => sum + r.amount, 0);
   }
 
-  const pagedMembers = members.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const pagedMembers = filteredMembers.slice(
+    (page - 1) * PAGE_SIZE,
+    page * PAGE_SIZE,
+  );
 
   function formatAmount(n: number) {
     return `R${n.toFixed(2)}`;
