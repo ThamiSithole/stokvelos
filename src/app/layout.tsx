@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "StokvelOS",
   description:
     "Shared, tamper-evident ledger and payout scheduler for stokvels.",
+  themeColor: "#1B5E20",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
