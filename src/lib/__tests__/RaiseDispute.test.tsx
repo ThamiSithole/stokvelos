@@ -10,7 +10,7 @@ const baseProps = {
   onSubmit: vi.fn(),
 };
 
-describe("T-M3-1 RaiseDispute (M3)", () => {
+describe("T-M7-1 RaiseDispute (M7)", () => {
   it("renders title, subtitle with stokvel name, and all fields", () => {
     render(<RaiseDispute {...baseProps} />);
     expect(screen.getByText("Raise Dispute")).toBeInTheDocument();
