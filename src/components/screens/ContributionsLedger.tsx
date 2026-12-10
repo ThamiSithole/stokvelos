@@ -75,18 +75,6 @@ export function ContributionsLedger({
     successBannerProp,
   );
 
-  // Filter rows
-  const filteredRows = rows.filter((r) => {
-    if (selectedPeriod !== "all" && r.periodLabel !== selectedPeriod)
-      return false;
-    if (
-      memberFilter &&
-      !r.memberName.toLowerCase().includes(memberFilter.toLowerCase())
-    )
-      return false;
-    return true;
-  });
-
   const totalPages = Math.max(1, Math.ceil(members.length / PAGE_SIZE));
   const displayedPeriods =
     selectedPeriod === "all" ? periods : [selectedPeriod];

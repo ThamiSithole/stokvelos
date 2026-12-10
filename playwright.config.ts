@@ -33,6 +33,6 @@ export default defineConfig({
     command: "npm run build && npm run start",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
-    timeout: 240 * 1000,
+    timeout: 600 * 1000,
   },
 });

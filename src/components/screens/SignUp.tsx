@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { Eye, EyeOff, Info, ShieldCheck, ArrowRight } from "lucide-react";
+import { Eye, EyeOff, Info, ShieldCheck } from "lucide-react";
 import { Banner } from "@/components/Banner";
 import { Button } from "@/components/Button";
 import { TextInput } from "@/components/TextInput";
@@ -20,7 +20,6 @@ export type SignUpValues = {
 export function SignUp({
   onSubmit,
   onGoogle,
-  onBack,
   loading = false,
   error,
   offline = false,

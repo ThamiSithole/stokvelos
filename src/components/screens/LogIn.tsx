@@ -15,7 +15,6 @@ export function LogIn({
   onSubmit,
   onGoogle,
   onReset,
-  onBack,
   loading = false,
   error,
   offline = false,

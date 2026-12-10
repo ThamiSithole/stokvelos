@@ -6,7 +6,7 @@ import { Banner } from "@/components/Banner";
 import { Button } from "@/components/Button";
 import { MESSAGES } from "@/lib/messages";
 
-/** M7 — Remove Member modal. Matches visual design in docs/designs/M7.png exactly while fulfilling PRD test expectations. */
+/** M6 — Remove Member modal. Matches visual design in docs/designs/M6.png exactly while fulfilling PRD test expectations. */
 export function RemoveMember({
   open,
   memberName,
@@ -111,7 +111,7 @@ export function RemoveMember({
               <p className="font-bold text-[#1a1a1a]">
                 R {allocationAmount.toLocaleString("en-ZA", { minimumFractionDigits: 2 })}
               </p>
-              <p className="text-[10px] font-semibold text-[#f9a825]">• Pending Payout</p>
+              <p className="text-[10px] font-semibold text-[#8a5a00]">• Pending Payout</p>
             </div>
           </div>
         </div>
