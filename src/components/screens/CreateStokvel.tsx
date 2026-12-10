@@ -144,15 +144,17 @@ export function CreateStokvel({
           </div>
         )}
 
-        {/* Back link + heading */}
-        <button
-          type="button"
-          onClick={onBack}
-          className="mb-2 flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
-        >
-          <ArrowLeft size={14} aria-hidden="true" />
-          Back to My Stokvels
-        </button>
+        {/* Back link */}
+        {onBack && (
+          <button
+            type="button"
+            onClick={onBack}
+            className="mb-2 flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+          >
+            <ArrowLeft size={14} aria-hidden="true" />
+            Back to My Stokvels
+          </button>
+        )}
 
         <div className="mb-6 flex flex-wrap items-start gap-3">
           <div>
