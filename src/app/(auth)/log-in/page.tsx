@@ -12,10 +12,21 @@ function LogInContent() {
   const params = useSearchParams();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>();
-  const offline = typeof navigator !== "undefined" && !navigator.onLine;
+  const [offline, setOffline] = useState(false);
   const created = params.get("created") === "1";
   const authFailed = params.get("auth") === "failed";
   const next = params.get("next")?.startsWith("/") ? params.get("next")! : "/stokvels";
+
+  useEffect(() => {
+    const syncOffline = () => setOffline(!navigator.onLine);
+    syncOffline();
+    window.addEventListener("online", syncOffline);
+    window.addEventListener("offline", syncOffline);
+    return () => {
+      window.removeEventListener("online", syncOffline);
+      window.removeEventListener("offline", syncOffline);
+    };
+  }, []);
 
   // Clear the one-shot auth=failed param so a refresh doesn't re-show the banner.
   useEffect(() => {
