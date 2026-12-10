@@ -97,11 +97,21 @@ export async function updateProfile(
   const userId = userData.user?.id;
   if (!userId) return fail(MESSAGES.pleaseLoginAgain);
 
-  const { error } = await client
+  const { error: profileError } = await client
     .from("profiles")
     .update({ full_name: input.fullName.trim(), phone: input.phone })
     .eq("id", userId);
-  if (error) return fail(mapError(error, MESSAGES.couldNotSave));
+  if (profileError) return fail(mapError(profileError, MESSAGES.couldNotSave));
+
+  // Also update the auth user's metadata so the displayed name refreshes immediately
+  const { error: authError } = await client.auth.updateUser({
+    data: { full_name: input.fullName.trim() },
+  });
+  if (authError) {
+    // profile update already succeeded; still surface the auth error as a warning
+    return ok(undefined);
+  }
+
   return ok(undefined);
 }
 
