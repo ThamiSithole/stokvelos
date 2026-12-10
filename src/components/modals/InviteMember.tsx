@@ -190,7 +190,7 @@ export function InviteMember({
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl bg-[#25D366] text-xs font-bold text-white shadow-xs hover:bg-[#20ba5a]"
+            className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl bg-[#25D366] text-xs font-bold text-[#1a1a1a] shadow-xs hover:bg-[#20ba5a]"
           >
             <Share2 size={16} />
             <span>WhatsApp</span>

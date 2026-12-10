@@ -134,7 +134,7 @@ export function RaiseDispute({
             <Button
               variant="primary"
               type="submit"
-              aria-label="Raise Dispute"
+              aria-label="Submit Raise Dispute"
               loading={submitting}
               disabled={submitting}
             >

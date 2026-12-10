@@ -18,7 +18,6 @@ import { TopBarActions } from "@/components/TopBarActions";
  * log out and delete account always do something in production.
  */
 export function ProfileSettings({
-  userId: _userId,
   fullName,
   phone = "",
   email,

@@ -4,7 +4,6 @@ import { useState } from "react";
 import { X, CalendarDays } from "lucide-react";
 import { Banner } from "@/components/Banner";
 import { Button } from "@/components/Button";
-import { MESSAGES } from "@/lib/messages";
 import {
   validatePayoutAmount,
   type SchedulePayoutInput,

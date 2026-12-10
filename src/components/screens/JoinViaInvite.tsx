@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ShieldCheck, User, Check } from "lucide-react";
+import { ArrowLeft, ShieldCheck, User, Check } from "lucide-react";
 import { Banner } from "@/components/Banner";
 import { Button } from "@/components/Button";
 import { Spinner } from "@/components/Spinner";
