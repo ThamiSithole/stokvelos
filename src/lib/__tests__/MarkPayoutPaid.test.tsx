@@ -12,7 +12,7 @@ const baseProps = {
   onSubmit: vi.fn(),
 };
 
-describe("T-M6-1 MarkPayoutPaid (M6)", () => {
+describe("T-M3-1 MarkPayoutPaid (M3)", () => {
   it("renders title, member name and formatted amount", () => {
     render(<MarkPayoutPaid {...baseProps} />);
     expect(screen.getByText("Mark Payout Paid")).toBeInTheDocument();

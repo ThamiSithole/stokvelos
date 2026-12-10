@@ -4,7 +4,7 @@ import { RemoveMember } from "@/components/modals/RemoveMember";
 
 const base = { open: true, memberName: "Sipho Nkosi", onConfirm: vi.fn(), onCancel: vi.fn() };
 
-describe("T-M7-1 Remove Member (M7)", () => {
+describe("T-M6-1 Remove Member (M6)", () => {
   it("shows the confirmation and calls onConfirm", () => {
     const onConfirm = vi.fn();
     render(<RemoveMember {...base} onConfirm={onConfirm} />);
@@ -22,7 +22,7 @@ describe("T-M7-1 Remove Member (M7)", () => {
     expect(onConfirm).not.toHaveBeenCalled();
   });
 
-  it("T-M7-1 shows the exact BR7 blocked message", () => {
+  it("T-M6-1 shows the exact BR7 blocked message", () => {
     render(
       <RemoveMember
         {...base}
