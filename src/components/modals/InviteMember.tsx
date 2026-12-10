@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Copy, QrCode, ShieldCheck, Share2, X, Check } from "lucide-react";
+import QRCode from "react-qr-code";
 import { Banner } from "@/components/Banner";
 import { Button } from "@/components/Button";
 import { MESSAGES } from "@/lib/messages";
@@ -31,6 +32,7 @@ export function InviteMember({
   nextSlot?: string;
 }) {
   const [copied, setCopied] = useState(false);
+  const [enlarged, setEnlarged] = useState(false);
 
   if (!open) return null;
 
@@ -158,11 +160,53 @@ export function InviteMember({
           </div>
           <button
             type="button"
+            onClick={() => setEnlarged(true)}
             className="flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-[11px] font-medium text-gray-700 shadow-xs hover:bg-gray-50"
+            aria-label="Enlarge QR Pass"
           >
             <span>⛶</span> Enlarge
           </button>
         </div>
+
+        {/* Enlarged QR Pass view */}
+        {enlarged && (
+          <div className="mt-6 rounded-2xl border border-gray-200 bg-gray-50 p-4 shadow-sm">
+            <div className="flex flex-col items-center gap-4">
+              <QRCode
+                value={link}
+                size={180}
+                className="mb-4"
+              />
+              <p className="text-xl font-bold text-[#1a1a1a]">{clubName}</p>
+              <p className="text-sm text-[#5f6368]">{cycle}</p>
+              <div className="flex gap-2">
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(link)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-xl border border-[#25D366] bg-[#25D366] px-4 py-2 text-sm font-semibold text-white"
+                >
+                  WhatsApp
+                </a>
+                <a
+                  href={link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-xl border border-[#20ba5a] bg-[#20ba5a] px-4 py-2 text-sm font-semibold text-white"
+                >
+                  Open
+                </a>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEnlarged(false)}
+                className="w-full py-2.5 rounded-2xl border border-gray-200 bg-gray-50 text-sm font-medium text-gray-700 shadow-xs hover:bg-gray-100"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Expiry metadata */}
         <div className="mt-3 flex items-center justify-between text-xs text-[#5f6368]">

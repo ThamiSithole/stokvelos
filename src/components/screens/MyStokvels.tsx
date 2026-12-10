@@ -87,7 +87,7 @@ export function MyStokvels({
           </p>
           <div className="flex items-center gap-3">
             <Link
-              href="/stokvels/new"
+              href="/join"
               className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-text shadow-sm hover:bg-gray-50 transition-colors"
             >
               <Link2 size={16} aria-hidden="true" />
