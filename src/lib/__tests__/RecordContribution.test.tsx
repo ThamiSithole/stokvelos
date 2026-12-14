@@ -57,18 +57,20 @@ describe("T-M1-1 RecordContribution modal (M1)", () => {
     // Buttons
     expect(screen.getByRole("button", { name: /Cancel/i })).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Save Contribution/i }),
+      screen.getByRole("button", { name: /Record Contribution/i }),
     ).toBeInTheDocument();
   });
 
   it("shows loading state on submit button when submitting", () => {
     render(<RecordContribution {...baseProps} submitting />);
-    const submitBtn = screen.getByRole("button", { name: /Save Contribution/i });
-    // Aria-busy or disabled indicates loading state
+    const submitBtn = screen.getByRole("button", { name: /Record Contribution/i });
+    // Either aria-busy=true or disabled
     const isBusy =
       submitBtn.getAttribute("aria-busy") === "true" ||
       submitBtn.hasAttribute("disabled");
     expect(isBusy).toBe(true);
+    // Spinner inside button
+    expect(screen.getByRole("status", { name: "Loading" })).toBeInTheDocument();
   });
 
   it("shows inline amount validation error", () => {
