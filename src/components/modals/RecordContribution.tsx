@@ -3,9 +3,67 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 import { Banner } from "@/components/Banner";
-import { Button } from "@/components/Button";
 import { MESSAGES } from "@/lib/messages";
 import { validateContributionAmount, type RecordContributionInput } from "@/lib/api/contributions";
+
+/** Format a JS Date to YYYY-MM (month) */
+function fmtMonth(d: Date): string {
+  const yr = d.getFullYear();
+  const mo = d.getMonth() + 1;
+  return `${yr}-${mo < 10 ? "0" : ""}${mo}`;
+}
+
+function addMonths(d: Date, n: number): Date {
+  const c = new Date(d);
+  c.setMonth(c.getMonth() + n);
+  return c;
+}
+
+/**
+ * Generate a window of month-period labels around an anchor date.
+ * Format matches existing data: YYYY-MM (e.g. 2026-01).
+ * Default: 6 months back + current + 2 months ahead.
+ */
+function generateMonthlyPeriods(anchor?: Date, back = 6, forward = 2): string[] {
+  const date = anchor ?? new Date();
+  const periods: string[] = [];
+  for (let i = back; i >= 0; i--) periods.push(fmtMonth(addMonths(date, -i)));
+  for (let i = 1; i <= forward; i++) periods.push(fmtMonth(addMonths(date, i)));
+  return periods;
+}
+
+/**
+ * Merge DB periods with generated periods, dedupe & sort.
+ * Always returns at least one period (current generated if DB is empty).
+ */
+function mergePeriods(
+  dbPeriods: string[],
+  generated: string[],
+): string[] {
+  const combined = [...new Set([...dbPeriods, ...generated])];
+  combined.sort();
+  return combined.length > 0 ? combined : generated;
+}
+
+/**
+ * Pick the default selected period given:
+ * - currentPeriod from props
+ * - availablePeriods after merging DB + generated
+ * Falls back to the most recent generated period if currentPeriod is absent/invalid.
+ */
+function pickDefaultPeriod(
+  currentPeriod: string,
+  availablePeriods: string[],
+): string {
+  if (!currentPeriod) {
+    return availablePeriods.at(-1) ?? "";
+  }
+  if (availablePeriods.includes(currentPeriod)) {
+    return currentPeriod;
+  }
+  // currentPeriod exists but isn't in available (e.g. old period); pick closest generated
+  return availablePeriods.at(-1) ?? "";
+}
 
 export function RecordContribution({
   open,
@@ -38,9 +96,18 @@ export function RecordContribution({
 }) {
   const [selectedMemberId, setSelectedMemberId] = useState(members[0]?.id ?? "");
   const [amount, setAmount] = useState(defaultAmount);
-  const [period, setPeriod] = useState(currentPeriod);
   const [note, setNote] = useState("");
   const [localAmountError, setLocalAmountError] = useState<string | undefined>(amountError);
+
+  // Generate period options: DB periods + generated fallback periods
+  const generated = frequency === "weekly"
+    ? [] // weekly generation deferred until convention is finalised; keep fallback below
+    : generateMonthlyPeriods(undefined, 6, 2);
+  const availablePeriods = mergePeriods(periods, generated);
+  const defaultPeriod = pickDefaultPeriod(currentPeriod, availablePeriods);
+
+  // Initialise period state from the safe default (never empty if periods exist)
+  const [period, setPeriod] = useState(defaultPeriod ?? "");
 
   if (!open) return null;
 
@@ -177,7 +244,7 @@ export function RecordContribution({
               onChange={(e) => setPeriod(e.target.value)}
               className="w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             >
-              {periods.map((p) => (
+              {availablePeriods.map((p) => (
                 <option key={p} value={p}>
                   {p}
                 </option>
@@ -205,20 +272,32 @@ export function RecordContribution({
             />
           </div>
 
-          {/* Footer */}
-          <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
-            <Button variant="secondary" type="button" onClick={onClose}>
-              Cancel
-            </Button>
-            <Button
-              variant="primary"
-              type="submit"
-              aria-label="Record Contribution"
-              loading={submitting}
-              disabled={submitting}
+          {/* Action buttons */}
+          <div className="flex gap-3 justify-end">
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex-1 rounded-xl border border-border px-4 py-2.5 text-sm font-medium text-text-secondary hover:bg-gray-50"
             >
-              <span>Record </span><span>Contribution</span>
-            </Button>
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={submitting || !period.trim()}
+              aria-busy={submitting}
+              aria-label="Save contribution"
+              className="flex-1 rounded-xl border border-border px-4 py-2.5 text-sm font-medium transition-colors"
+              style={{
+                backgroundColor: submitting ? "var(--primary)" : "var(--primary)",
+                color: "white",
+              }}
+            >
+              {submitting ? (
+                "Saving..."
+              ) : (
+                "Save Contribution"
+              )}
+            </button>
           </div>
         </form>
       </div>
