@@ -95,7 +95,7 @@ export function InviteMember({
 
         {error && (
           <div className="mt-3">
-            <Banner variant="error">{error}</Banner>
+            <Banner variant="error" autoDismissMs={6000}>{error}</Banner>
           </div>
         )}
         {offline && (
@@ -105,7 +105,7 @@ export function InviteMember({
         )}
         {copied && (
           <div className="mt-3">
-            <Banner variant="success">Invite link copied to clipboard!</Banner>
+            <Banner variant="success" autoDismissMs={4000}>Invite link copied to clipboard!</Banner>
           </div>
         )}
 

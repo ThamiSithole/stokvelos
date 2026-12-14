@@ -180,7 +180,7 @@ export function PayoutsScreen({
       </header>
 
       <main className="flex-1 space-y-5 p-6">
-        {error && <Banner variant="error">{error}</Banner>}
+        {error && <Banner variant="error" autoDismissMs={6000}>{error}</Banner>}
         {localSuccessBanner && (
           <Banner variant="success">{localSuccessBanner}</Banner>
         )}

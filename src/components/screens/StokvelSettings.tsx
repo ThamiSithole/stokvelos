@@ -163,7 +163,7 @@ export function StokvelSettings({
       <main className="flex-1 p-6">
         {error && (
           <div className="mb-4">
-            <Banner variant="error">{error}</Banner>
+            <Banner variant="error" autoDismissMs={6000}>{error}</Banner>
           </div>
         )}
         {offline && (
@@ -173,7 +173,7 @@ export function StokvelSettings({
         )}
         {successBanner && (
           <div className="mb-4">
-            <Banner variant="success">{successBanner}</Banner>
+            <Banner variant="success" autoDismissMs={4000}>{successBanner}</Banner>
           </div>
         )}
 

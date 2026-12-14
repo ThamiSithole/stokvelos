@@ -113,7 +113,7 @@ export function Members({
       </header>
 
       <main className="flex-1 space-y-5 p-6">
-        {error && <Banner variant="error">{error}</Banner>}
+        {error && <Banner variant="error" autoDismissMs={6000}>{error}</Banner>}
         {offline && <Banner variant="alert">{MESSAGES.noConnection}</Banner>}
         {successBanner && <Banner variant="success">{successBanner}</Banner>}
 

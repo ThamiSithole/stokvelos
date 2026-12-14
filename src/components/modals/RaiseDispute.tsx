@@ -85,7 +85,7 @@ export function RaiseDispute({
         <form onSubmit={handleSubmit} className="space-y-4 px-5 py-4">
           {/* Error banner */}
           {errorBanner && (
-            <Banner variant="error">{errorBanner}</Banner>
+            <Banner variant="error" autoDismissMs={6000}>{errorBanner}</Banner>
           )}
 
           {/* Subject Type field */}

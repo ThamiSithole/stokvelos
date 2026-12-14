@@ -77,7 +77,7 @@ export function RemoveMember({
 
         {error && (
           <div className="mt-3">
-            <Banner variant="error">{error}</Banner>
+            <Banner variant="error" autoDismissMs={6000}>{error}</Banner>
           </div>
         )}
         {offline && (

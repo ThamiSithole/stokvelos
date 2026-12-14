@@ -62,7 +62,7 @@ export function JoinViaInvite({
         )}
         {error && (
           <div className="w-full max-w-2xl mb-4">
-            <Banner variant="error">{error}</Banner>
+            <Banner variant="error" autoDismissMs={6000}>{error}</Banner>
           </div>
         )}
 

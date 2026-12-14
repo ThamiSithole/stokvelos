@@ -38,9 +38,21 @@ export function RecordContribution({
 }) {
   const [selectedMemberId, setSelectedMemberId] = useState(members[0]?.id ?? "");
   const [amount, setAmount] = useState(defaultAmount);
-  const [period, setPeriod] = useState(currentPeriod);
   const [note, setNote] = useState("");
   const [localAmountError, setLocalAmountError] = useState<string | undefined>(amountError);
+
+  // Generate fallback period options when no DB periods exist.
+  // Format matches existing data: YYYY-MM (e.g. 2026-01).
+  // Covers current month + 2 months back + 2 months ahead.
+  const fallbackPeriods = ["2026-01", "2025-12", "2025-11", "2026-02", "2026-03"];
+
+  // Merge DB periods with fallback periods, dedupe & sort.
+  // Always return at least one period (fallback if DB is empty).
+  const fallbackMerged = [...new Set([...periods, ...fallbackPeriods])].sort();
+  const availablePeriods = fallbackMerged.length > 0 ? fallbackMerged : ["2026-01"];
+
+  // Initialise period state from the safe default (never empty if periods exist).
+  const [period, setPeriod] = useState(currentPeriod && availablePeriods.includes(currentPeriod) ? currentPeriod : availablePeriods[0]);
 
   if (!open) return null;
 
@@ -112,7 +124,7 @@ export function RecordContribution({
         <form onSubmit={handleSubmit} className="space-y-4 px-5 py-4">
           {/* Error banner */}
           {errorBanner && (
-            <Banner variant={errorBanner === MESSAGES.noConnection ? "alert" : "error"}>
+            <Banner variant={errorBanner === MESSAGES.noConnection ? "alert" : "error"} autoDismissMs={6000}>
               {errorBanner}
             </Banner>
           )}
@@ -177,7 +189,7 @@ export function RecordContribution({
               onChange={(e) => setPeriod(e.target.value)}
               className="w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             >
-              {periods.map((p) => (
+              {availablePeriods.map((p) => (
                 <option key={p} value={p}>
                   {p}
                 </option>

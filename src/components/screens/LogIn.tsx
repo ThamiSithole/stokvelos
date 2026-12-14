@@ -62,7 +62,7 @@ export function LogIn({
       )}
       {error && (
         <div className="w-full max-w-sm mb-3">
-          <Banner variant="error">{error}</Banner>
+          <Banner variant="error" autoDismissMs={6000}>{error}</Banner>
         </div>
       )}
       {authFailed && (

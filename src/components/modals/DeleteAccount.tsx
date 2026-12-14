@@ -103,7 +103,7 @@ export function DeleteAccountModal({
 
         {/* Body */}
         <div className="space-y-4 px-6 py-5">
-          {errorBanner && <Banner variant="error">{errorBanner}</Banner>}
+          {errorBanner && <Banner variant="error" autoDismissMs={6000}>{errorBanner}</Banner>}
 
           <p className="text-sm text-text">{MESSAGES.deleteAccountBody}</p>
 
