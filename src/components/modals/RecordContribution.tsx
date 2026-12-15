@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { X } from "lucide-react";
+import { ReceiptText, X } from "lucide-react";
 import { Banner } from "@/components/Banner";
 import { Button } from "@/components/Button";
 import { MESSAGES } from "@/lib/messages";
@@ -44,7 +44,7 @@ export function RecordContribution({
   // Generate fallback period options when no DB periods exist.
   // Format matches existing data: YYYY-MM (e.g. 2026-01).
   // Covers current month + 2 months back + 2 months ahead.
-  const fallbackPeriods = ["2026-01", "2025-12", "2025-11", "2026-02", "2026-03"];
+  const fallbackPeriods = ["2026-10", "2026-11", "2026-12", "2027-01", "2027-02"];
 
   // Merge DB periods with fallback periods, dedupe & sort.
   // Always return at least one period (fallback if DB is empty).
@@ -94,21 +94,25 @@ export function RecordContribution({
       <div className="relative w-full max-w-md rounded-xl border border-border bg-white shadow-lg">
         {/* Header */}
         <div className="flex items-start justify-between border-b border-border px-5 py-4">
-          <div>
-            <h2
-              id="record-contribution-title"
-              className="text-lg font-semibold text-text"
-            >
-              Record Contribution
-            </h2>
-            {stokvelName && (
-              <p className="mt-0.5 text-xs text-text-secondary">
-                {stokvelName} • Organizer Only
-              </p>
-            )}
-            {!stokvelName && (
-              <p className="mt-0.5 text-xs text-text-secondary">Organizer Only</p>
-            )}
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#c8e6c9]">
+              <ReceiptText size={20} className="text-primary" aria-hidden="true" />
+            </div>
+            <div>
+              <h2
+                id="record-contribution-title"
+                className="text-lg font-semibold text-text"
+              >
+                Record Contribution
+              </h2>
+              {stokvelName && (
+                <p className="mt-0.5 text-xs text-text-secondary">
+                  {stokvelName} • Organizer Only
+                </p>
+              )}
+              {!stokvelName && (
+                <p className="mt-0.5 text-xs text-text-secondary">Organizer Only</p>
+              )}</div>
           </div>
           <button
             type="button"
