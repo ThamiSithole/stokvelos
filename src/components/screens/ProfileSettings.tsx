@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, LogOut, Trash2, Save } from "lucide-react";
 import { Banner } from "@/components/Banner";
@@ -54,6 +55,7 @@ export function ProfileSettings({
   const [deleteError, setDeleteError] = useState<string | undefined>();
   const [internalSuccess, setInternalSuccess] = useState<string | undefined>();
 
+  const router = useRouter();
   const busy = saving || internalSaving;
   const shownError = error ?? internalError;
   const shownSuccess = shownError ? undefined : (successBanner ?? internalSuccess);
@@ -77,6 +79,7 @@ export function ProfileSettings({
     }
     setInternalError(undefined);
     setInternalSuccess(MESSAGES.profileSaved);
+      router.refresh();
   }
 
   async function handleLogOut() {

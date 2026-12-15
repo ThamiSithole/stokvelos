@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Download, Shield, Search } from "lucide-react";
 import { Banner } from "@/components/Banner";
@@ -79,6 +80,7 @@ export function AuditLog({
   const [submitting, setSubmitting] = useState(false);
   const [modalError, setModalError] = useState<string | undefined>();
   const [localSuccessBanner, setLocalSuccessBanner] = useState<string | undefined>(successBannerProp);
+  const router = useRouter();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState<TabKey>("all");
@@ -101,6 +103,7 @@ export function AuditLog({
       setShowRaiseModal(false);
       setModalError(undefined);
       setLocalSuccessBanner(MESSAGES.disputeRaised);
+      router.refresh();
       onDisputeRaised?.();
     }
   }
@@ -121,6 +124,7 @@ export function AuditLog({
     } else {
       setResolveOpen((prev) => ({ ...prev, [disputeId]: false }));
       setLocalSuccessBanner(MESSAGES.disputeResolved);
+      router.refresh();
       onDisputeResolved?.();
     }
   }

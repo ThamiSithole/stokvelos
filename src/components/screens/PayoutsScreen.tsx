@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, CalendarDays, CheckCircle } from "lucide-react";
 import { Banner } from "@/components/Banner";
@@ -89,6 +90,7 @@ export function PayoutsScreen({
   userInitials?: string;
   userName?: string;
 }) {
+  const router = useRouter();
   const [showScheduleModal, setShowScheduleModal] = useState(false);
   const [showMarkPaidModal, setShowMarkPaidModal] = useState(false);
   const [selectedPayout, setSelectedPayout] = useState<PayoutRecord | null>(null);
@@ -114,6 +116,7 @@ export function PayoutsScreen({
       return;
     }
     setShowScheduleModal(false);
+    router.refresh();
     setScheduleError(undefined);
     setLocalSuccessBanner(MESSAGES.payoutScheduled);
     onScheduled?.();
@@ -128,6 +131,7 @@ export function PayoutsScreen({
       return;
     }
     setShowMarkPaidModal(false);
+    router.refresh();
     setMarkPaidError(undefined);
     setLocalSuccessBanner(MESSAGES.payoutMarkedPaid);
     onMarkedPaid?.();
