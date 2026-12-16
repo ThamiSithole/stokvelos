@@ -2,6 +2,12 @@
 
 StokvelOS gives stokvels a shared, tamper-evident ledger and payout scheduler, so every member always knows where their money is.
 
+![Stokvels dashboard](docs/designs/S4.png)
+
+| Sign up | Members | Settings |
+|---|---|---|
+| ![Sign up](docs/designs/S2.png) | ![Members](docs/designs/S10.png) | ![Settings](docs/designs/S12.png) |
+
 ## Links
 
 - **Live app:** https://stokvelos-mu.vercel.app
@@ -81,3 +87,4 @@ npm run test:e2e           # needs a running dev server
 - [`docs/CHECKIN_SUBMISSION.md`](docs/CHECKIN_SUBMISSION.md)
 - [`docs/designs/`](docs/designs/)
 - Brand: [`BRAND_GUIDELINES.md`](docs/brand/kit/BRAND_GUIDELINES.md) · [`concepts.md`](docs/brand/concepts.md) · [`research.md`](docs/brand/research.md)
+
